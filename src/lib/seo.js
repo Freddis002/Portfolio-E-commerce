@@ -179,9 +179,14 @@ export function ldProjet(projet, chemin, expertises) {
     url: urlAbsolue(chemin),
     inLanguage: "fr-FR",
     author: { "@id": ID_PERSONNE },
-    ...(reel(projet.entreprise) && {
-      sourceOrganization: { "@type": "Organization", name: projet.entreprise },
-    }),
+    // Entreprise : seulement pour un projet professionnel (« Projet personnel » n'est pas une organisation)
+    ...(projet.contexte !== "personnel" &&
+      reel(projet.entreprise) && {
+        sourceOrganization: { "@type": "Organization", name: projet.entreprise },
+      }),
+    // Projet en cours (P-05) ; jeu jouable gratuitement (P-06)
+    ...(projet.statut === "en-cours" && { creativeWorkStatus: "En cours" }),
+    ...(projet.jeu && { genre: "Jeu éducatif", isAccessibleForFree: true }),
     ...(/^\d{4}$/.test(projet.annee ?? "") && { dateCreated: projet.annee }),
     // Lieu de réalisation (GEO) : ville du projet, en Hauts-de-France
     ...(reel(projet.ville) && {

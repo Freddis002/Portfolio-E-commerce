@@ -10,6 +10,8 @@ import "./BoutonAjout.css";
  * - compact : sur mobile, symbole seul (listes)
  * - symbole : symbole seul à toutes les tailles (carré 44 px) ; le libellé lu
  *   décrit l'action : « Ajouter X à ma sélection » / « Retirer X de ma sélection »
+ * - secondaire : en taille "l", contour au lieu du fond orange (quand la fiche a
+ *   déjà son bouton orange, ex. « Lancer le jeu »)
  * - court : libellé court « Ajouter / Ajouté » même en taille l (panneau mobile du Carnet)
  * - titre : nom de l'élément, lu par les lecteurs d'écran
  *   (« Ajouter Mon Kit Solaire à ma sélection »)
@@ -26,6 +28,7 @@ export default function BoutonAjout({
   compact = false,
   symbole: seul = false,
   court = false,
+  secondaire = false,
   className = "",
   ...reste
 }) {
@@ -37,6 +40,7 @@ export default function BoutonAjout({
     seul && "bouton-ajout--symbole",
     retirer ? "bouton-ajout--retirer" : ajoute && "bouton-ajout--ajoute",
     surNoir && "bouton-ajout--sur-noir",
+    secondaire && "bouton-ajout--secondaire",
     className,
   ]
     .filter(Boolean)

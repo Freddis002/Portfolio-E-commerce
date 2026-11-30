@@ -50,6 +50,7 @@ const CATEGORIES = {
   retrait_selection: "Sélection",
   envoi_contact: "Contact",
   telechargement_cv: "CV",
+  lancement_jeu: "Jeu",
 };
 
 /**

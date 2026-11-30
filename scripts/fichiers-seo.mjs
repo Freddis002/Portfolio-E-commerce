@@ -121,6 +121,8 @@ const fichiersHtml = (dossier) =>
 const problemes = [];
 for (const fichier of fichiersHtml(sortie)) {
   const chemin = "/" + path.relative(sortie, fichier).split(path.sep).join("/").replace(/\/?index\.html$/, "");
+  // Jeux (public/jeux/) : pages autonomes en noindex, hors du site React
+  if (chemin.startsWith("/jeux/")) continue;
   const html = fs.readFileSync(fichier, "utf8");
   const noindex = /name="robots" content="[^"]*noindex/.test(html);
   const signaler = (texte) => problemes.push(`${chemin} : ${texte}`);

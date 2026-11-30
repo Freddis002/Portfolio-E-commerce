@@ -1,17 +1,20 @@
 import { Link } from "react-router";
 import { contextes, deuxChiffres, elementsLies, urlElement } from "../data/catalogue";
 import { chargerFiche, filFiche, metaFiche, useFicheVue } from "../lib/fiche";
+import { photoPubliee } from "../lib/photos";
 import { useSelection } from "../lib/selection";
 import BasDeFiche from "../components/BasDeFiche";
+import BlocJeu from "../components/BlocJeu";
 import Bouton from "../components/Bouton";
 import BoutonAjout from "../components/BoutonAjout";
 import Depliable from "../components/Depliable";
 import EnBref from "../components/EnBref";
 import EnteteSection from "../components/EnteteSection";
-import { Pastilles } from "../components/Etiquettes";
+import { Badge, Pastilles } from "../components/Etiquettes";
 import FilAriane from "../components/FilAriane";
 import GalerieProjet from "../components/GalerieProjet";
 import ImageEmplacement from "../components/ImageEmplacement";
+import Photo from "../components/Photo";
 import PointFinal from "../components/PointFinal";
 import "./fiche.css";
 
@@ -30,12 +33,20 @@ const RECIT = [
   ["demarche", "Ma démarche"],
 ];
 
+// Avancement d'un projet en cours : état écrit en toutes lettres (pas la couleur seule)
+const ETATS = {
+  fait: { symbole: "✓", libelle: "Fait" },
+  "en-cours": { symbole: "●", libelle: "En cours" },
+  "a-venir": { symbole: "○", libelle: "À venir" },
+};
+
 export default function FicheProjet({ loaderData: projet }) {
   useFicheVue(projet);
   const { contient, basculer } = useSelection();
   const expertises = elementsLies(projet, "expertise");
   // Le lien n'apparaît que si une vraie adresse est renseignée
   const siteEnLigne = /^https?:\/\//.test(projet.siteEnLigne ?? "") ? projet.siteEnLigne : null;
+  const enCours = projet.statut === "en-cours";
 
   return (
     <main id="contenu" className="fiche fiche--projet">
@@ -44,12 +55,13 @@ export default function FicheProjet({ loaderData: projet }) {
         <FilAriane court items={filFiche(projet)} />
         <div className="fiche__produit">
           <div className="fiche__visuel">
-            <GalerieProjet badges={projet.badges} />
+            <GalerieProjet badges={{ ...projet.badges, enCours }} />
           </div>
 
           <div className="fiche__resume">
             <p className="fiche__reference label-mono">
-              {[projet.ref, "Projet", projet.annee, projet.duree].join(" · ")}
+              {[projet.ref, "Projet", projet.annee, projet.duree].filter(Boolean).join(" · ")}
+              {enCours && <Badge type="en-cours" />}
             </p>
             <h1 className="fiche__titre">
               {projet.titre}
@@ -66,7 +78,7 @@ export default function FicheProjet({ loaderData: projet }) {
                 { label: "Entreprise", valeur: projet.entreprise },
                 { label: "Rôle", valeur: projet.role },
                 { label: "Contexte", valeur: contextes[projet.contexte] },
-                { label: "Année", valeur: `${projet.annee} · ${projet.duree}` },
+                { label: "Année", valeur: [projet.annee, projet.duree].filter(Boolean).join(" · ") },
                 { label: "Outils", valeur: <Pastilles outils={projet.outils} /> },
               ]}
             />
@@ -77,6 +89,8 @@ export default function FicheProjet({ loaderData: projet }) {
                 ajoute={contient(projet.ref)}
                 onClick={() => basculer(projet)}
                 titre={projet.titre}
+                // Fiche avec jeu : le seul bouton orange est « Lancer le jeu »
+                secondaire={Boolean(projet.jeu)}
               />
               {siteEnLigne && (
                 <Bouton variante="contour" href={siteEnLigne} target="_blank" rel="noopener noreferrer">
@@ -90,6 +104,9 @@ export default function FicheProjet({ loaderData: projet }) {
         </div>
       </div>
 
+      {/* Jeu jouable dans le navigateur (champ « jeu ») : chargé au clic seulement */}
+      {projet.jeu && <BlocJeu jeu={projet.jeu} titre={projet.titre} reference={projet.ref} />}
+
       {/* Récit : problème → démarche */}
       <section className="fiche__section conteneur" aria-labelledby="fiche-recit">
         <EnteteSection id="fiche-recit" titre="Le projet" />
@@ -101,6 +118,70 @@ export default function FicheProjet({ loaderData: projet }) {
           ))}
         </div>
       </section>
+
+      {/* Avancement d'un projet en cours (champ « avancement ») */}
+      {projet.avancement && (
+        <section className="fiche__section conteneur" aria-labelledby="fiche-avancement">
+          <EnteteSection id="fiche-avancement" titre="Avancement du projet" />
+          <ol className="fiche__avancement">
+            {projet.avancement.map((a) => (
+              <li key={a.etape} className={`fiche__avancement-etape fiche__avancement-etape--${a.etat}`}>
+                <p className="fiche__avancement-etat label-mono">
+                  <span aria-hidden="true">{ETATS[a.etat].symbole} </span>
+                  {ETATS[a.etat].libelle}
+                </p>
+                <h3 className="fiche__avancement-titre">{a.etape}</h3>
+                <p className="fiche__avancement-texte">{a.texte}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      {/* Extraits du prototype (champ « galerie ») : photo publiée ou emplacement hachuré */}
+      {projet.galerie && (
+        <section className="fiche__section conteneur" aria-labelledby="fiche-extraits">
+          <EnteteSection id="fiche-extraits" titre="Extraits du prototype" />
+          <ul className="fiche__extraits">
+            {projet.galerie.map((g) => {
+              const photo = photoPubliee(g.src);
+              return (
+                <li key={g.src}>
+                  <figure className="fiche__extrait">
+                    {photo ? (
+                      <Photo src={photo.src} alt={g.alt} largeur={photo.largeur} hauteur={photo.hauteur} />
+                    ) : (
+                      <ImageEmplacement type="Capture du prototype" ratio="16:10" />
+                    )}
+                    <figcaption className="label-mono">{g.legende}</figcaption>
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {/* Parcours client (champ « parcours ») */}
+      {projet.parcours && (
+        <section className="fiche__section conteneur" aria-labelledby="fiche-parcours">
+          <EnteteSection
+            id="fiche-parcours"
+            titre={`Le parcours client en ${projet.parcours.length} étapes`}
+            intro="Sans inscription : une session temporaire relie la borne, le miroir et, si le client le souhaite, son téléphone."
+          />
+          <ol className="fiche__parcours">
+            {projet.parcours.map((etape, i) => (
+              <li key={etape} className="fiche__parcours-etape">
+                <span className="fiche__parcours-numero" aria-hidden="true">
+                  {deuxChiffres(i + 1)}
+                </span>
+                {etape}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {/* Résultats : uniquement s'ils sont réels et renseignés dans projets.json */}
       {projet.resultats.length > 0 && (
@@ -124,15 +205,17 @@ export default function FicheProjet({ loaderData: projet }) {
         </section>
       )}
 
-      {/* En images + outils et expertises mobilisés */}
+      {/* En images (sauf si le projet a déjà ses extraits) + outils et expertises mobilisés */}
       <section className="fiche__section fiche__images conteneur" aria-label="En images, outils et expertises">
-        <div className="fiche__images-galerie">
-          <h2 className="fiche__h3">En images</h2>
-          <div className="fiche__captures">
-            <ImageEmplacement type="Capture" ratio="16:9" />
-            <ImageEmplacement type="Capture" ratio="16:9" />
+        {!projet.galerie && (
+          <div className="fiche__images-galerie">
+            <h2 className="fiche__h3">En images</h2>
+            <div className="fiche__captures">
+              <ImageEmplacement type="Capture" ratio="16:9" />
+              <ImageEmplacement type="Capture" ratio="16:9" />
+            </div>
           </div>
-        </div>
+        )}
         <div className="fiche__mobilises">
           <h2 className="fiche__h3">Outils et expertises mobilisés</h2>
           <Pastilles outils={projet.outils} />

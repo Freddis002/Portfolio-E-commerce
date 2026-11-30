@@ -1,12 +1,13 @@
 import "./Etiquettes.css";
 
 /**
- * Badge commercial : NOUVEAU ou TOP.
+ * Badge commercial : NOUVEAU, TOP ou EN COURS (projet pas encore terminé).
  * Fond Orange Pâle, texte Noir Encre, IBM Plex Mono.
  * - children : texte personnalisé (ex. « TOP · N°1 des plus demandées »)
  */
 export function Badge({ type = "nouveau", children }) {
-  return <span className="badge">{children ?? (type === "top" ? "TOP" : "NOUVEAU")}</span>;
+  const textes = { top: "TOP", nouveau: "NOUVEAU", "en-cours": "EN COURS" };
+  return <span className="badge">{children ?? textes[type] ?? textes.nouveau}</span>;
 }
 
 /**

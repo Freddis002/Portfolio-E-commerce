@@ -34,3 +34,6 @@ desktop.ini
 # compteurs d'envois ne sont jamais versionnés (modèle : config/contact.exemple.php)
 /config/contact.php
 /donnees-contact/
+
+# Sources des jeux (la version publiée est dans public/jeux/)
+/jeux-sources/

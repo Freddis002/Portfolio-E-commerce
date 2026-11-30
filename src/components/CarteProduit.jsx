@@ -43,12 +43,14 @@ export default function CarteProduit({
   const reel = (v) => typeof v === "string" && v !== "" && !v.startsWith("[");
   const reference = [element.ref, cat.libelle, ...(vitrine ? [element.annee, element.entreprise].filter(reel) : [])].join(" · ");
   const libelleVoir = estProjet && vitrine ? "Voir le projet" : "Voir";
-  const aDesBadges = element.badges?.top || element.badges?.nouveau;
+  const enCours = element.statut === "en-cours";
+  const aDesBadges = element.badges?.top || element.badges?.nouveau || enCours;
 
   const badges = (
     <>
       {element.badges?.top && <Badge type="top" />}
       {element.badges?.nouveau && <Badge type="nouveau" />}
+      {enCours && <Badge type="en-cours" />}
     </>
   );
 

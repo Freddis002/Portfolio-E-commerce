@@ -32,6 +32,7 @@
       "nouveau": true,
       "top": false
     },
+    "rangNouveaute": 3,
     "classement": null,
     "ordre": 1,
     "liens": {
@@ -168,6 +169,176 @@
       "expertises": [],
       "passions": [
         "H-04"
+      ]
+    }
+  },
+  {
+    "ref": "P-05",
+    "slug": "mirrora",
+    "titre": "MIRRORA",
+    "entreprise": "Projet personnel",
+    "categorie": "projet",
+    "accroche": "Une cabine d'essayage connectée pour le prêt-à-porter : une borne tactile et un miroir intelligent, reliés par une session partagée, et une sélection que l'on retrouve sur son téléphone.",
+    "role": "Concept, UX/UI et prototypage",
+    "roleCourt": "Concept & UX/UI",
+    "ville": "Arras",
+    "outils": [
+      "Figma",
+      "Wireframes",
+      "Prototype",
+      "React (à venir)"
+    ],
+    "annee": "2026",
+    "contexte": "personnel",
+    "statut": "en-cours",
+    "_avancement": "Étapes du projet. etat : « fait », « en-cours » ou « a-venir ».",
+    "avancement": [
+      {
+        "etape": "Concept",
+        "etat": "fait",
+        "texte": "Borne, miroir, session partagée, QR code."
+      },
+      {
+        "etape": "Wireframes",
+        "etat": "fait",
+        "texte": "Le parcours complet en 6 écrans."
+      },
+      {
+        "etape": "Prototype UI Figma",
+        "etat": "en-cours",
+        "texte": "Miroir, borne et tableau de bord magasin."
+      },
+      {
+        "etape": "Application React",
+        "etat": "a-venir",
+        "texte": "Une application web interactive."
+      }
+    ],
+    "parcours": [
+      "Borne · explorer le catalogue",
+      "Borne · choisir couleur et taille",
+      "Borne · transférer la sélection par QR code",
+      "Miroir · retrouver sa session",
+      "Miroir · visualiser le look, conseil du styliste IA",
+      "Téléphone · garder ses favoris"
+    ],
+    "_galerie": "Photos : originaux dans photos-originales/projets/mirrora/ (même nom de fichier), publiés par « npm run photos ». Tant qu'une photo manque : emplacement hachuré.",
+    "galerie": [
+      {
+        "src": "/photos/projets/mirrora/01-miroir",
+        "legende": "Miroir connecté · UI",
+        "alt": "Interface du miroir connecté MIRRORA : le look essayé et les conseils du styliste IA"
+      },
+      {
+        "src": "/photos/projets/mirrora/02-borne",
+        "legende": "Borne tactile · UI",
+        "alt": "Interface de la borne tactile MIRRORA : catalogue, choix de la couleur et de la taille"
+      },
+      {
+        "src": "/photos/projets/mirrora/03-wireframe-essayage",
+        "legende": "Wireframe · étape 05/6",
+        "alt": "Wireframe de l'étape 5 du parcours MIRRORA : visualiser le look dans le miroir"
+      }
+    ],
+    "recit": {
+      "contexte": "Une cabine d'essayage connectée pour le prêt-à-porter : une borne tactile et un miroir intelligent, reliés par une session partagée, et une sélection que l'on retrouve sur son téléphone.",
+      "problematique": "Lorem ipsum dolor sit amet : le problème à résoudre, en une phrase.",
+      "role": "Lorem ipsum dolor sit amet : périmètre, responsabilités, interlocuteurs.",
+      "demarche": "Lorem ipsum dolor sit amet : étapes clés, choix et arbitrages."
+    },
+    "_resultats": "Uniquement des résultats réels et vérifiables, ex. { \"valeur\": \"…\", \"libelle\": \"…\" }. Liste vide = section masquée.",
+    "resultats": [],
+    "badges": {
+      "nouveau": true,
+      "top": false
+    },
+    "rangNouveaute": 2,
+    "classement": null,
+    "ordre": 5,
+    "liens": {
+      "projets": [],
+      "expertises": [
+        "E-01",
+        "E-05"
+      ],
+      "passions": []
+    }
+  },
+  {
+    "ref": "P-06",
+    "slug": "athenes-432",
+    "titre": "Athènes 432",
+    "entreprise": "Projet personnel · test de l'IA",
+    "categorie": "projet",
+    "accroche": "Un test de l'IA : une leçon d'histoire en 3D, jouable dans le navigateur, pour apprendre en jouant, des plus petits aux plus grands.",
+    "role": "Conception, scénario pédagogique et direction · développement réalisé par l'IA (Claude)",
+    "roleCourt": "Test de l'IA",
+    "ville": "Arras",
+    "outils": [
+      "Claude",
+      "Three.js",
+      "WebGL",
+      "EdTech"
+    ],
+    "annee": "2026",
+    "contexte": "personnel",
+    "recit": {
+      "contexte": "La edtech m'intéresse : on peut apprendre en jouant, des plus petits aux plus grands.",
+      "problematique": "Lorem ipsum dolor sit amet : le problème à résoudre, en une phrase.",
+      "role": "Lorem ipsum dolor sit amet : périmètre, responsabilités, interlocuteurs.",
+      "demarche": "Lorem ipsum dolor sit amet : étapes clés, choix et arbitrages."
+    },
+    "_resultats": "Uniquement des résultats réels et vérifiables, ex. { \"valeur\": \"…\", \"libelle\": \"…\" }. Liste vide = section masquée.",
+    "resultats": [],
+    "badges": {
+      "nouveau": true,
+      "top": false
+    },
+    "rangNouveaute": 1,
+    "classement": null,
+    "ordre": 6,
+    "liens": {
+      "projets": [],
+      "expertises": [
+        "E-05"
+      ],
+      "passions": []
+    },
+    "_jeu": "Bloc « Testez le jeu » de la fiche. Commandes vérifiées dans le code du jeu (public/jeux/athenes-432/) : mode libre ; touches lues par position (Z Q S D en AZERTY).",
+    "jeu": {
+      "url": "/jeux/athenes-432/",
+      "resume": "5 quêtes dans l'Athènes de Périclès : la Pnyx, l'Agora, l'Héliée, le Parthénon et le Céramique, avec un défi à chaque étape.",
+      "commandesClavier": [
+        [
+          "Z Q S D",
+          "Marcher (ou flèches : avancer, reculer, tourner)"
+        ],
+        [
+          "Clic + glisser",
+          "Regarder autour de soi"
+        ],
+        [
+          "E",
+          "Examiner un lieu (ou Entrée)"
+        ],
+        [
+          "Maj",
+          "Courir"
+        ]
+      ],
+      "commandesTactiles": [
+        [
+          "Pouce gauche",
+          "Marcher"
+        ],
+        [
+          "Pouce droit",
+          "Regarder"
+        ],
+        [
+          "Bouton à l'écran",
+          "Examiner un lieu"
+        ]
       ]
     }
   }

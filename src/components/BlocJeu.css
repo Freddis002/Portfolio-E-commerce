@@ -1,0 +1,218 @@
+/* Bloc « Testez le jeu » (fiche P-06) */
+
+.bloc-jeu {
+  margin-top: var(--space-7);
+}
+
+.bloc-jeu__interieur {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  background: var(--color-noir);
+  color: var(--color-blanc);
+}
+
+.bloc-jeu__texte {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.bloc-jeu__label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-texte-tertiaire-sur-noir);
+}
+
+.bloc-jeu__titre {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: var(--weight-titre);
+  font-variation-settings: "wdth" var(--wdth-titre);
+  letter-spacing: var(--tracking-titre);
+  line-height: var(--leading-h2);
+}
+
+.bloc-jeu__resume {
+  margin: 0;
+  color: var(--color-texte-secondaire-sur-noir);
+}
+
+/* Commandes : liste de définitions (touche → action) */
+/* Une seule grille pour toutes les lignes : les actions sont alignées */
+.bloc-jeu__commandes {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  width: 100%;
+}
+
+.bloc-jeu__commandes > div {
+  display: contents;
+}
+
+.bloc-jeu__commandes dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-s);
+  white-space: nowrap;
+}
+
+.bloc-jeu__commandes dd {
+  margin: 0;
+  font-size: var(--text-petit);
+  color: var(--color-texte-secondaire-sur-noir);
+}
+
+.bloc-jeu kbd {
+  display: inline-block;
+  min-width: 24px;
+  padding: 1px 6px;
+  border: 1px solid var(--color-texte-tertiaire-sur-noir);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-s);
+  text-align: center;
+  color: var(--color-blanc);
+}
+
+/* Clavier sur ordinateur, gestes sur écran tactile */
+.bloc-jeu__commandes--tactile {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .bloc-jeu__commandes--clavier {
+    display: none;
+  }
+
+  .bloc-jeu__commandes--tactile {
+    display: grid;
+  }
+
+  /* Gestes plus longs que des touches : ils peuvent passer à la ligne */
+  .bloc-jeu__commandes--tactile dt {
+    white-space: normal;
+  }
+}
+
+.bloc-jeu__mention {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-texte-tertiaire-sur-noir);
+}
+
+/* ---------- Jeu ouvert : plein écran par-dessus la page ---------- */
+.bloc-jeu__ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-noir);
+}
+
+.bloc-jeu__barre {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-1) var(--space-4);
+  color: var(--color-blanc);
+}
+
+.bloc-jeu__barre-titre {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-s);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.bloc-jeu__quitter {
+  min-height: var(--hauteur-bouton-s);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-blanc);
+  background: transparent;
+  color: var(--color-blanc);
+  font: inherit;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.bloc-jeu__quitter:hover {
+  background: var(--color-blanc);
+  color: var(--color-noir);
+}
+
+.bloc-jeu__cadre {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Conseil « paysage » : seulement sur téléphone tenu en portrait */
+.bloc-jeu__paysage {
+  display: none;
+}
+
+@media (pointer: coarse) and (orientation: portrait) {
+  .bloc-jeu__paysage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-orange-pale);
+    color: var(--color-noir);
+  }
+
+  .bloc-jeu__paysage p {
+    margin: 0;
+  }
+
+  .bloc-jeu__paysage button {
+    min-height: var(--hauteur-bouton-s);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-noir);
+    background: transparent;
+    color: var(--color-noir);
+    font: inherit;
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+  }
+}
+
+/* ---------- Mobile : une colonne, visuel au-dessus ---------- */
+@media (max-width: 767px) {
+  .bloc-jeu__interieur {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
+
+  .bloc-jeu__texte .bouton {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloc-jeu__quitter {
+    transition: none;
+  }
+}

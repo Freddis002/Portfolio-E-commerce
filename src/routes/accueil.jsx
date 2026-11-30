@@ -42,9 +42,17 @@ export function meta() {
 const ICONES = { lieu: MapPin, mobilite: Route, disponibilite: CalendarDays, cv: FileDown };
 
 // Sélections calculées une fois, à partir des données
-const nouveautes = elements.filter((e) => e.badges?.nouveau);
+// Nouveautés : la section affiche les éléments qui ont un « rangNouveaute » (1 à 4), dans
+// cet ordre ; les compteurs comptent TOUS les éléments marqués NOUVEAU
+const toutesNouveautes = elements.filter((e) => e.badges?.nouveau);
+const nouveautes = elements
+  .filter((e) => e.rangNouveaute)
+  .sort((a, b) => a.rangNouveaute - b.rangNouveaute)
+  .slice(0, 4);
 const plusDemandees = trier(elementsDe("expertise"), "demandes");
-const [projetVedette, ...autresProjets] = trier(elementsDe("projet"), "pertinence");
+// Projets à la une : le premier en grande carte, les 3 suivants dans la colonne
+const [projetVedette, ...suivants] = trier(elementsDe("projet"), "pertinence");
+const autresProjets = suivants.slice(0, 3);
 // Carte À propos : bilan du parcours, compté depuis src/data/a-propos.json
 const nbEtapes = (type) => aPropos.parcours.filter((e) => e.type === type).length;
 // (espaces insécables \u00a0 : le chiffre ne reste jamais seul en fin de ligne)
@@ -131,7 +139,7 @@ export default function Accueil() {
             intro="Mes projets et expertises les plus récents, en e-commerce et marketing digital, depuis Arras."
             aside={
               <Link to="/catalogue?tri=recents">
-                Tout voir <span aria-hidden="true">→</span>
+                Tout voir ({deuxChiffres(toutesNouveautes.length)}) <span aria-hidden="true">→</span>
               </Link>
             }
           />
@@ -147,11 +155,11 @@ export default function Accueil() {
           <Link to="/catalogue?tri=recents" className="accueil__nouveautes-tout">
             Voir toutes les nouveautés
             <span className="accueil__nouveautes-nombre" aria-hidden="true">
-              {deuxChiffres(nouveautes.length)} →
+              {deuxChiffres(toutesNouveautes.length)} →
             </span>
             <span className="visuellement-cache">
               {" "}
-              ({nouveautes.length} éléments)
+              ({toutesNouveautes.length} éléments)
             </span>
           </Link>
         </div>

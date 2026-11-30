@@ -80,6 +80,17 @@
   color: var(--color-orange);
 }
 
+/* Taille L secondaire : contour, quand l'écran a déjà son bouton orange */
+.bouton-ajout--l.bouton-ajout--secondaire:not(.bouton-ajout--ajoute) {
+  background: transparent;
+  border-color: var(--color-noir);
+  color: var(--color-noir);
+}
+.bouton-ajout--l.bouton-ajout--secondaire:not(.bouton-ajout--ajoute):hover {
+  background: var(--color-noir);
+  color: var(--color-blanc);
+}
+
 /* Sur fond Noir Encre (liste « Les plus demandées ») */
 .bouton-ajout--sur-noir {
   border-color: var(--color-blanc);

@@ -42,6 +42,25 @@ function politique(empreintes) {
   ].join("; ");
 }
 
+/*
+ * Jeux (public/jeux/) : pages autonomes, sans mesure d'audience. Tout est servi
+ * par le site (Three.js, polices) ; WebGL ne demande aucune règle particulière.
+ * Le jeu n'envoie rien (connect-src 'none') et n'envoie aucun formulaire.
+ */
+function politiqueJeu(empreintes) {
+  return [
+    "default-src 'self'",
+    `script-src ${liste("'self'", empreintes)}`,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'none'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'none'",
+  ].join("; ");
+}
+
 // Scripts exécutables écrits dans la page (pas les données JSON-LD, jamais exécutées)
 function empreintesDe(html) {
   return [...html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/g)]
@@ -60,9 +79,11 @@ for (const fichier of pages(sortie)) {
   let html = fs.readFileSync(fichier, "utf8");
   html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, "");
   const empreintes = [...new Set(empreintesDe(html))];
-  const balise = `<meta http-equiv="Content-Security-Policy" content="${politique(empreintes)}"/>`;
+  const jeu = path.relative(sortie, fichier).split(path.sep)[0] === "jeux";
+  const balise = `<meta http-equiv="Content-Security-Policy" content="${(jeu ? politiqueJeu : politique)(empreintes)}"/>`;
   // Juste après le jeu de caractères : la politique s'applique avant tout script
-  html = html.replace(/(<meta charSet="utf-8"\/>)/i, `$1${balise}`);
+  // (« charSet="utf-8"/> » dans les pages React, « charset="utf-8"> » dans les jeux)
+  html = html.replace(/(<meta charSet="utf-8"\s*\/?>)/i, `$1${balise}`);
   if (!html.includes(balise)) throw new Error(`CSP non insérée dans ${fichier}`);
   fs.writeFileSync(fichier, html);
   total++;

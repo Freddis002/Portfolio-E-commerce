@@ -7,9 +7,23 @@ Chargé e-commerce ou Chef de projet digital, à Arras et en Hauts-de-France.
 Lecteurs : recruteurs et managers qui doivent juger le profil en moins d'une minute.
 Le propriétaire reprend React après une pause : explique tes choix simplement.
 
-Trois catégories, 13 éléments, chacun avec une fiche façon page produit :
-- Projets (P-01 à P-04) : Mon Kit Solaire, Mon Grossiste Auto, Les Petits Paniers, Chti Poker Club
+Trois catégories, 15 éléments, chacun avec une fiche façon page produit :
+- Projets (P-01 à P-06) : Mon Kit Solaire, Mon Grossiste Auto, Les Petits Paniers, Chti Poker Club,
+  MIRRORA, Athènes 432
   (entreprises à citer sur les fiches : Green Ideas pour Mon Kit Solaire, Market Shop pour Mon Grossiste Auto)
+  - P-05 MIRRORA : cabine d'essayage connectée, projet personnel EN COURS (prototype Figma, aucun lien
+    vers Figma) ; champs facultatifs de projets.json : « statut »: "en-cours" (badge EN COURS sur la fiche
+    et les cartes), « avancement » (étapes fait / en-cours / a-venir), « galerie » (extraits, photos dans
+    photos-originales/projets/mirrora/), « parcours » (étapes du parcours client)
+  - P-06 Athènes 432 : jeu 3D éducatif, présenté comme un test de l'IA (développé avec Claude) ; champ
+    « jeu » de projets.json ; jeu publié dans public/jeux/athenes-432/ (noindex, aucune ressource externe,
+    aucune sauvegarde) et chargé au clic seulement, dans une iframe plein écran (bloc « Testez le jeu »)
+  - Jeu : source dans jeux-sources/ (non versionné, non publié) ; .htaccess autorise /jeux/ dans un cadre du
+    site seulement ; CSP propre aux pages /jeux/ (scripts du site + empreintes, connect-src none) ;
+    iframe sandbox (allow-scripts allow-same-origin allow-top-navigation-by-user-activation) ;
+    polices du jeu sous SIL OFL (public/jeux/athenes-432/fonts/OFL.txt)
+  - JSON-LD : pas de sourceOrganization pour un projet personnel ; creativeWorkStatus « En cours » ;
+    genre « Jeu éducatif » + isAccessibleForFree pour un projet qui a un « jeu »
 - Expertises (E-01 à E-05) : E-commerce, SEO, Marketing digital, Data & Analytics, Web
 - Passions (H-01 à H-04) : Photographie, Voyages, CrossFit, Poker
   (H-02 Voyages remplace l'ancienne passion Trail / randonnée ; sa page phare est le Carnet de route)
@@ -104,7 +118,8 @@ grilles de cartes identiques sans hiérarchie, couleurs hors charte, images gén
 - Seul cookie posé par le site : « consentement » (choix du bandeau, 6 mois, exempté par la CNIL)
 - Matomo sans cookies ; Clarity chargé seulement après consentement (signal consentv2) ;
   identifiants dans src/data/mesure.json (vides = rien n'est chargé, pas de bandeau) ; événements via
-  track() de src/lib/analytics.js : ajout_selection, retrait_selection, envoi_contact, telechargement_cv
+  track() de src/lib/analytics.js : ajout_selection, retrait_selection, envoi_contact, telechargement_cv,
+  lancement_jeu
 - Domaine canonique : https, SANS www (public/.htaccess). En-têtes de sécurité dans .htaccess ;
   Content-Security-Policy par page en <meta> ajoutée au build par scripts/securite.mjs (empreintes sha256
   des scripts en ligne, jamais 'unsafe-inline' pour les scripts ; Matomo et Clarity ajoutés d'après mesure.json)

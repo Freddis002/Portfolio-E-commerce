@@ -12,16 +12,17 @@ const deux = (n) => String(n).padStart(2, "0");
  * - Mobile : rail horizontal qu'on fait glisser du doigt (le visuel suivant
  *   dépasse à droite pour inviter au geste), comme sur la maquette mobile.
  * - nombre : nombre de visuels (emplacements hachurés en attendant les vrais)
- * - badges : { nouveau, top } de l'élément, affichés sur le premier visuel
+ * - badges : { nouveau, top, enCours } de l'élément, affichés sur le premier visuel
  */
 export default function GalerieProjet({ nombre = 4, badges }) {
   const [actif, setActif] = useState(0);
   const mobile = useEstMobile();
 
-  const pastilles = (badges?.top || badges?.nouveau) && (
+  const pastilles = (badges?.top || badges?.nouveau || badges?.enCours) && (
     <span className="galerie-projet__badges">
       {badges.top && <Badge type="top" />}
       {badges.nouveau && <Badge type="nouveau" />}
+      {badges.enCours && <Badge type="en-cours" />}
     </span>
   );
   const compteur = (i) => (
