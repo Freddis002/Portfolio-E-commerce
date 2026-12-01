@@ -250,10 +250,10 @@ export default function Styleguide() {
               <Badge type="top" />
             </Exemple>
             <Exemple label="Rôle + outils">
-              <Pastilles role="[Rôle]" outils={["[Outil 1]", "[Outil 2]", "[Outil 3]"]} />
+              <Pastilles role="Webmaster" outils={["PrestaShop", "Brevo", "GA4"]} />
             </Exemple>
             <Exemple label="Version compacte">
-              <Pastilles role="[Rôle]" outils={["[Outil 1]", "[Outil 2]"]} taille="s" />
+              <Pastilles role="Webmaster" outils={["PrestaShop", "Brevo"]} taille="s" />
             </Exemple>
           </div>
         </Section>

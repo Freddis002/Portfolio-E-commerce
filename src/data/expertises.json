@@ -7,24 +7,29 @@
     "accroche": "Concevoir, structurer et faire évoluer une boutique en ligne.",
     "role": "[Rôle]",
     "outils": [
-      "[Outil 1]",
-      "[Outil 2]",
-      "[Outil 3]"
+      "PrestaShop",
+      "WordPress",
+      "WooCommerce",
+      "eBay",
+      "Cdiscount",
+      "ManoMano"
     ],
-    "pratiqueeDepuis": "[AAAA]",
-    "postesVises": "[Postes visés : à compléter]",
+    "pratiqueeDepuis": "2018",
+    "postesVises": "Chargé e-commerce · Chef de projet digital",
     "besoins": "Lorem ipsum dolor sit amet : les situations où cette expertise est utile.",
     "missions": [
-      "Lorem ipsum dolor sit amet",
-      "Consectetur adipiscing elit",
-      "Sed do eiusmod tempor"
+      "Gérer des sites e-commerce sous PrestaShop, WordPress et WooCommerce",
+      "Piloter un catalogue de plus de 10 000 références",
+      "Publier et optimiser des fiches produits sur eBay, Cdiscount et ManoMano",
+      "Suivre les commandes, les livraisons et la relation client",
+      "Améliorer en continu le site e-commerce"
     ],
     "methode": [
       "Lorem ipsum (audit)",
       "Lorem ipsum",
       "Lorem ipsum (suivi)"
     ],
-    "exemple": "Lorem ipsum dolor sit amet : comment cette expertise a été appliquée dans un projet réel, en 2 à 3 lignes.",
+    "exemple": "Les Petits Paniers : création et gestion d'un site WooCommerce de produits bio et locaux à Arras. 150 clients, 300 commandes et 12 producteurs partenaires.",
     "badges": {
       "nouveau": false,
       "top": true
@@ -33,7 +38,9 @@
     "ordre": 1,
     "liens": {
       "projets": [
-        "P-01"
+        "P-03",
+        "P-01",
+        "P-02"
       ],
       "expertises": [],
       "passions": []
@@ -47,24 +54,27 @@
     "accroche": "Rendre un site visible et compréhensible pour les moteurs de recherche.",
     "role": "[Rôle]",
     "outils": [
-      "[Outil 1]",
-      "[Outil 2]",
-      "[Outil 3]"
+      "Semrush",
+      "Ubersuggest",
+      "GA4",
+      "PrestaShop"
     ],
-    "pratiqueeDepuis": "[AAAA]",
-    "postesVises": "[Postes visés : à compléter]",
+    "pratiqueeDepuis": "2018",
+    "postesVises": "Chargé e-commerce · Chargé marketing digital",
     "besoins": "Lorem ipsum dolor sit amet : les situations où cette expertise est utile.",
     "missions": [
-      "Lorem ipsum dolor sit amet",
-      "Consectetur adipiscing elit",
-      "Sed do eiusmod tempor"
+      "Optimiser des fiches produits pour le référencement naturel",
+      "Rechercher des mots-clés et construire le maillage interne",
+      "Suivre le positionnement",
+      "Optimiser titres et descriptions pour les marketplaces",
+      "Mener des actions SEA"
     ],
     "methode": [
       "Lorem ipsum (audit)",
       "Lorem ipsum",
       "Lorem ipsum (suivi)"
     ],
-    "exemple": "Lorem ipsum dolor sit amet : comment cette expertise a été appliquée dans un projet réel, en 2 à 3 lignes.",
+    "exemple": "Mon Kit Solaire (Green Ideas) : optimisation SEO de plusieurs centaines de fiches produits.",
     "badges": {
       "nouveau": false,
       "top": true
@@ -74,7 +84,8 @@
     "liens": {
       "projets": [
         "P-01",
-        "P-02"
+        "P-02",
+        "P-03"
       ],
       "expertises": [],
       "passions": []
@@ -88,24 +99,29 @@
     "accroche": "Attirer, convertir et fidéliser sur les canaux numériques.",
     "role": "[Rôle]",
     "outils": [
-      "[Outil 1]",
-      "[Outil 2]",
-      "[Outil 3]"
+      "Brevo",
+      "Connectif",
+      "Facebook",
+      "Instagram",
+      "TikTok",
+      "YouTube"
     ],
-    "pratiqueeDepuis": "[AAAA]",
-    "postesVises": "[Postes visés : à compléter]",
+    "pratiqueeDepuis": "2018",
+    "postesVises": "Chargé marketing & communication",
     "besoins": "Lorem ipsum dolor sit amet : les situations où cette expertise est utile.",
     "missions": [
-      "Lorem ipsum dolor sit amet",
-      "Consectetur adipiscing elit",
-      "Sed do eiusmod tempor"
+      "Mener des campagnes sur Facebook, Instagram et en emailing",
+      "Créer des contenus : articles de blog, visuels, vidéos TikTok, Instagram et YouTube",
+      "Préparer les temps forts commerciaux : Soldes, French Days, Black Friday",
+      "Intégrer des newsletters responsives",
+      "Animer une communauté sur Facebook"
     ],
     "methode": [
       "Lorem ipsum (audit)",
       "Lorem ipsum",
       "Lorem ipsum (suivi)"
     ],
-    "exemple": "Lorem ipsum dolor sit amet : comment cette expertise a été appliquée dans un projet réel, en 2 à 3 lignes.",
+    "exemple": "Mon Grossiste Auto (Market Shop) : contenus pour le blog et les réseaux sociaux, campagnes Soldes, French Days et Black Friday.",
     "badges": {
       "nouveau": false,
       "top": false
@@ -114,7 +130,11 @@
     "ordre": 3,
     "_commentaire": "À COMPLÉTER : projets qui mettent en application cette expertise (liens.projets)",
     "liens": {
-      "projets": [],
+      "projets": [
+        "P-02",
+        "P-03",
+        "P-04"
+      ],
       "expertises": [],
       "passions": []
     }
@@ -127,24 +147,23 @@
     "accroche": "Suivre les KPI d'un site e-commerce avec GA4 et Clarity pour orienter les décisions.",
     "role": "[Rôle]",
     "outils": [
-      "[Outil 1]",
-      "[Outil 2]",
-      "[Outil 3]"
+      "GA4",
+      "Clarity"
     ],
-    "pratiqueeDepuis": "[AAAA]",
-    "postesVises": "[Postes visés : à compléter]",
+    "pratiqueeDepuis": "2022",
+    "postesVises": "Chargé e-commerce · Chef de projet digital",
     "besoins": "Lorem ipsum dolor sit amet : les situations où cette expertise est utile.",
     "missions": [
-      "Lorem ipsum dolor sit amet",
-      "Consectetur adipiscing elit",
-      "Sed do eiusmod tempor"
+      "Suivre les KPI d'un site e-commerce",
+      "Analyser les performances web",
+      "Repérer les anomalies et prioriser les corrections"
     ],
     "methode": [
       "Lorem ipsum (audit)",
       "Lorem ipsum",
       "Lorem ipsum (suivi)"
     ],
-    "exemple": "Lorem ipsum dolor sit amet : comment cette expertise a été appliquée dans un projet réel, en 2 à 3 lignes.",
+    "exemple": "Mon Kit Solaire (Green Ideas) : suivi des KPI et analyse des performances web avec GA4 et Clarity.",
     "badges": {
       "nouveau": true,
       "top": false
@@ -154,7 +173,10 @@
     "ordre": 4,
     "_commentaire": "À COMPLÉTER : projets qui mettent en application cette expertise (liens.projets)",
     "liens": {
-      "projets": [],
+      "projets": [
+        "P-01",
+        "P-02"
+      ],
       "expertises": [],
       "passions": []
     }
@@ -167,24 +189,28 @@
     "accroche": "Intégrer des pages web et des newsletters responsives en HTML, CSS, JavaScript et WordPress.",
     "role": "[Rôle]",
     "outils": [
-      "[Outil 1]",
-      "[Outil 2]",
-      "[Outil 3]"
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "WordPress",
+      "Figma",
+      "Adobe XD"
     ],
-    "pratiqueeDepuis": "[AAAA]",
-    "postesVises": "[Postes visés : à compléter]",
+    "pratiqueeDepuis": "2020",
+    "postesVises": "Chef de projet digital",
     "besoins": "Lorem ipsum dolor sit amet : les situations où cette expertise est utile.",
     "missions": [
-      "Lorem ipsum dolor sit amet",
-      "Consectetur adipiscing elit",
-      "Sed do eiusmod tempor"
+      "Intégrer des pages web et des newsletters responsives",
+      "Créer des sites en HTML, CSS, JavaScript et WordPress",
+      "Corriger les anomalies techniques et fonctionnelles",
+      "Créer des outils internes et documenter (tutoriels, documentation technique)"
     ],
     "methode": [
       "Lorem ipsum (audit)",
       "Lorem ipsum",
       "Lorem ipsum (suivi)"
     ],
-    "exemple": "Lorem ipsum dolor sit amet : comment cette expertise a été appliquée dans un projet réel, en 2 à 3 lignes.",
+    "exemple": "Mon Kit Solaire (Green Ideas) : intégration de pages web et de newsletters, correction d'anomalies et création d'outils internes.",
     "badges": {
       "nouveau": true,
       "top": false
@@ -193,7 +219,12 @@
     "ordre": 5,
     "_commentaire": "À COMPLÉTER : projets qui mettent en application cette expertise (liens.projets)",
     "liens": {
-      "projets": [],
+      "projets": [
+        "P-01",
+        "P-02",
+        "P-05",
+        "P-06"
+      ],
       "expertises": [],
       "passions": []
     }

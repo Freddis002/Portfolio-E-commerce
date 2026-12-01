@@ -40,7 +40,9 @@
       "projets": [],
       "expertises": [
         "E-01",
-        "E-02"
+        "E-02",
+        "E-04",
+        "E-05"
       ],
       "passions": []
     }
@@ -87,7 +89,11 @@
     "liens": {
       "projets": [],
       "expertises": [
-        "E-02"
+        "E-01",
+        "E-02",
+        "E-03",
+        "E-04",
+        "E-05"
       ],
       "passions": []
     }
@@ -131,7 +137,11 @@
     "_commentaire": "À COMPLÉTER : expertises mobilisées par ce projet (liens.expertises)",
     "liens": {
       "projets": [],
-      "expertises": [],
+      "expertises": [
+        "E-01",
+        "E-02",
+        "E-03"
+      ],
       "passions": []
     }
   },
@@ -170,7 +180,9 @@
     "_commentaire": "À COMPLÉTER : expertises mobilisées par ce projet (liens.expertises)",
     "liens": {
       "projets": [],
-      "expertises": [],
+      "expertises": [
+        "E-03"
+      ],
       "passions": [
         "H-04"
       ]
@@ -260,7 +272,6 @@
     "liens": {
       "projets": [],
       "expertises": [
-        "E-01",
         "E-05"
       ],
       "passions": []

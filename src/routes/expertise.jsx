@@ -1,4 +1,5 @@
-import { deuxChiffres, elementsLies } from "../data/catalogue";
+import { Link } from "react-router";
+import { deuxChiffres, elementsLies, trouverParRef, urlElement } from "../data/catalogue";
 import { chargerFiche, filFiche, metaFiche, useFicheVue } from "../lib/fiche";
 import { useSelection } from "../lib/selection";
 import BasDeFiche from "../components/BasDeFiche";
@@ -24,6 +25,8 @@ export default function FicheExpertise({ loaderData: expertise }) {
   useFicheVue(expertise);
   const { contient, basculer } = useSelection();
   const projetsLies = elementsLies(expertise, "projet");
+  // Projet cité dans l'exemple : le premier de « liens.projets »
+  const projetExemple = trouverParRef(expertise.liens?.projets?.[0]);
   // « Souvent sélectionné avec » : les liens qui ne sont pas déjà dans l'exemple
   const autresLies = elementsLies(expertise).filter((e) => e.categorie !== "projet");
 
@@ -54,7 +57,8 @@ export default function FicheExpertise({ loaderData: expertise }) {
             <ImageEmplacement type="Illustration" ratio="1:1" className="fiche__illustration" />
             <EnBref
               lignes={[
-                { label: "Pratiqué depuis", valeur: expertise.pratiqueeDepuis },
+                // Année en IBM Plex Mono (dates et compteurs : police mono de la charte)
+                { label: "Pratiqué depuis", valeur: <span className="fiche__mono">{expertise.pratiqueeDepuis}</span> },
                 {
                   label: "Projets liés",
                   valeur: projetsLies.length
@@ -117,6 +121,11 @@ export default function FicheExpertise({ loaderData: expertise }) {
               <div className="fiche__application-texte">
                 <p className="label-mono">En pratique</p>
                 <p className="fiche__accroche">{expertise.exemple}</p>
+                {projetExemple && (
+                  <Link to={urlElement(projetExemple)} className="fiche__exemple-lien">
+                    Voir le projet {projetExemple.ref} · {projetExemple.titre} <span aria-hidden="true">→</span>
+                  </Link>
+                )}
               </div>
               <ul className="fiche__application-cartes">
                 {projetsLies.map((p) => (
