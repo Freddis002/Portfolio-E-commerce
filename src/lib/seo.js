@@ -188,6 +188,8 @@ export function ldProjet(projet, chemin, expertises) {
     ...(projet.statut === "en-cours" && { creativeWorkStatus: "En cours" }),
     ...(projet.jeu && { genre: "Jeu éducatif", isAccessibleForFree: true }),
     ...(/^\d{4}$/.test(projet.annee ?? "") && { dateCreated: projet.annee }),
+    // Site réalisé, s'il est en ligne (url reste la fiche, page canonique du projet)
+    ...(/^https?:\/\//.test(projet.siteEnLigne ?? "") && { sameAs: projet.siteEnLigne }),
     // Lieu de réalisation (GEO) : ville du projet, en Hauts-de-France
     ...(reel(projet.ville) && {
       locationCreated: {

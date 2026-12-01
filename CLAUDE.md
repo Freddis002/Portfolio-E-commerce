@@ -7,9 +7,9 @@ Chargé e-commerce ou Chef de projet digital, à Arras et en Hauts-de-France.
 Lecteurs : recruteurs et managers qui doivent juger le profil en moins d'une minute.
 Le propriétaire reprend React après une pause : explique tes choix simplement.
 
-Trois catégories, 15 éléments, chacun avec une fiche façon page produit :
-- Projets (P-01 à P-06) : Mon Kit Solaire, Mon Grossiste Auto, Les Petits Paniers, Chti Poker Club,
-  MIRRORA, Athènes 432
+Trois catégories, 16 éléments, chacun avec une fiche façon page produit :
+- Projets (P-01 à P-07) : Mon Kit Solaire, Mon Grossiste Auto, Les Petits Paniers, Chti Poker Club,
+  MIRRORA, Athènes 432, Avenir Carrosserie (site vitrine WordPress réalisé chez Market Shop)
   (entreprises à citer sur les fiches : Green Ideas pour Mon Kit Solaire, Market Shop pour Mon Grossiste Auto)
   - P-05 MIRRORA : cabine d'essayage connectée, projet personnel EN COURS (prototype Figma, aucun lien
     vers Figma) ; champs facultatifs de projets.json : « statut »: "en-cours" (badge EN COURS sur la fiche

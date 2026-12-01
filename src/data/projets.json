@@ -358,5 +358,53 @@
         ]
       ]
     }
+  },
+  {
+    "ref": "P-07",
+    "slug": "avenir-carrosserie",
+    "titre": "Avenir Carrosserie",
+    "entreprise": "Avenir Carrosserie · réalisé chez Market Shop",
+    "categorie": "projet",
+    "accroche": "Le site vitrine d'une carrosserie de Nœux-les-Mines, spécialisée dans la réparation de voitures sans permis et de voitures de tourisme : maquette, intégration, contenus, SEO local et formation de l'équipe à WordPress.",
+    "role": "Création complète du site : maquette, intégration, contenus et SEO, puis formation des collaborateurs à WordPress",
+    "roleCourt": "Création & SEO",
+    "ville": "Nœux-les-Mines",
+    "outils": [
+      "WordPress",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "siteEnLigne": "https://www.avenircarrosserie.fr/",
+    "annee": "2023",
+    "contexte": "professionnel",
+    "duree": "1 mois",
+    "recit": {
+      "contexte": "Avenir Carrosserie, à Nœux-les-Mines, répare des voitures sans permis (VSP) et des voitures de tourisme.",
+      "problematique": "La carrosserie n'avait pas de site internet.",
+      "role": "Projet mené de A à Z pendant mon alternance chez Market Shop : maquette, intégration, rédaction des contenus, SEO, puis formation des collaborateurs pour qu'ils gèrent le site seuls.",
+      "demarche": "Maquette du site. Intégration sous WordPress, avec HTML, CSS et JavaScript. Rédaction des contenus et optimisation SEO. Formation de l'équipe à WordPress."
+    },
+    "_resultats": "Uniquement des résultats réels et vérifiables, ex. { \"valeur\": \"…\", \"libelle\": \"…\" }. Liste vide = section masquée.",
+    "resultats": [
+      {
+        "valeur": "1er",
+        "libelle": "résultat Google sur « carrosserie Nœux-les-Mines » après la mise en ligne"
+      }
+    ],
+    "badges": {
+      "nouveau": false,
+      "top": false
+    },
+    "classement": null,
+    "ordre": 7,
+    "liens": {
+      "projets": [],
+      "expertises": [
+        "E-05",
+        "E-02"
+      ],
+      "passions": []
+    }
   }
 ]

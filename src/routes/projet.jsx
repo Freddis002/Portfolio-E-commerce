@@ -63,7 +63,8 @@ export default function FicheProjet({ loaderData: projet }) {
               {[projet.ref, "Projet", projet.annee, projet.duree].filter(Boolean).join(" · ")}
               {enCours && <Badge type="en-cours" />}
             </p>
-            <h1 className="fiche__titre">
+            {/* Mot de 10 lettres ou plus : taille réduite pour ne pas le couper */}
+            <h1 className={`fiche__titre ${/\p{L}{10,}/u.test(projet.titre) ? "fiche__titre--mot-long" : ""}`}>
               {projet.titre}
               <PointFinal />
             </h1>

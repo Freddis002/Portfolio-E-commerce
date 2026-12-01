@@ -25,6 +25,10 @@
   fill: var(--color-orange);
 }
 
+.ill-surface {
+  fill: var(--color-surface);
+}
+
 .ill-noir {
   fill: var(--color-noir);
 }

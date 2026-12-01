@@ -6,6 +6,7 @@ import IllustrationP03 from "./IllustrationP03";
 import IllustrationP04 from "./IllustrationP04";
 import IllustrationP05 from "./IllustrationP05";
 import IllustrationP06 from "./IllustrationP06";
+import IllustrationP07 from "./IllustrationP07";
 
 /*
  * Illustrations des éléments du catalogue, par référence.
@@ -20,6 +21,7 @@ export const ILLUSTRATIONS_ELEMENTS = {
   "P-04": IllustrationP04,
   "P-05": IllustrationP05,
   "P-06": IllustrationP06,
+  "P-07": IllustrationP07,
   "E-04": IllustrationE04,
   "E-05": IllustrationE05,
 };

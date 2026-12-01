@@ -24,6 +24,8 @@
 .fiche__resume {
   flex: 1 1 380px;
   min-width: 0;
+  /* Repère de largeur pour le titre (unités cqi) */
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -46,6 +48,12 @@
   line-height: var(--leading-h1);
   overflow-wrap: break-word;
   hyphens: auto;
+}
+
+/* Titre avec un mot long (« Carrosserie ») : la taille suit la largeur de la
+   colonne pour que le mot tienne sur une ligne au lieu d'être coupé */
+.fiche__titre--mot-long {
+  font-size: min(clamp(40px, 4.5vw, 64px), 14.5cqi);
 }
 
 .fiche__accroche {
