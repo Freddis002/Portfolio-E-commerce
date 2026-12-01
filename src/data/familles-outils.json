@@ -1,0 +1,13 @@
+[
+  { "id": "cms", "libelle": "CMS e-commerce", "outils": ["PrestaShop", "WooCommerce", "WordPress"] },
+  { "id": "marketplaces", "libelle": "Marketplaces", "outils": ["eBay", "Cdiscount", "ManoMano"] },
+  { "id": "reseaux", "libelle": "Réseaux sociaux", "outils": ["Facebook", "Instagram", "TikTok", "YouTube"] },
+  { "id": "emailing", "libelle": "Emailing & CRM", "outils": ["Brevo", "Connectif", "Emailing"] },
+  { "id": "data", "libelle": "Data & analytics", "outils": ["GA4", "Clarity", "Semrush", "Ubersuggest"] },
+  { "id": "design", "libelle": "Design", "outils": ["Figma", "Adobe XD"] },
+  {
+    "id": "dev-ia",
+    "libelle": "Dev & IA",
+    "outils": ["Claude", "Three.js", "WebGL", "React (à venir)", "HTML", "CSS", "JavaScript"]
+  }
+]

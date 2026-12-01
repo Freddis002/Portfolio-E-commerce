@@ -188,8 +188,6 @@
     "ville": "Arras",
     "outils": [
       "Figma",
-      "Wireframes",
-      "Prototype",
       "React (à venir)"
     ],
     "annee": "2026",
@@ -281,8 +279,7 @@
     "outils": [
       "Claude",
       "Three.js",
-      "WebGL",
-      "EdTech"
+      "WebGL"
     ],
     "annee": "2026",
     "contexte": "personnel",

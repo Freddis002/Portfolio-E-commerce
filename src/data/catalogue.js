@@ -2,8 +2,9 @@ import projets from "./projets.json";
 import expertises from "./expertises.json";
 import passions from "./passions.json";
 import voyages from "./voyages.json";
+import famillesOutils from "./familles-outils.json";
 
-// Point d'accès unique aux 13 éléments du catalogue
+// Point d'accès unique aux éléments du catalogue (projets, expertises, passions)
 export const elements = [...projets, ...expertises, ...passions];
 
 // Infos par catégorie : segment d'URL, libellés, visuel par défaut
@@ -115,16 +116,84 @@ function valeursUniques(liste) {
   return [...new Set(liste)];
 }
 
+/* ---------- Familles d'outils (src/data/familles-outils.json) ---------- */
+
+// Valeur réelle : pas une valeur à compléter entre crochets
+const outilReel = (o) => typeof o === "string" && o !== "" && !o.startsWith("[");
+const outilsUtilises = valeursUniques(elements.flatMap((e) => e.outils ?? []).filter(outilReel));
+
+/**
+ * Familles affichées dans les filtres : seulement les outils réellement
+ * utilisés par au moins un élément, et une famille « Autres » (calculée) pour
+ * tout outil absent des familles. Une famille vide n'est pas affichée.
+ */
+const classes = new Set(famillesOutils.flatMap((f) => f.outils));
+export const familles = [
+  ...famillesOutils.map((f) => ({ ...f, outils: f.outils.filter((o) => outilsUtilises.includes(o)) })),
+  { id: "autres", libelle: "Autres", outils: outilsUtilises.filter((o) => !classes.has(o)) },
+].filter((f) => f.outils.length > 0);
+
+export const familleParId = (id) => familles.find((f) => f.id === id);
+export const familleDeOutil = (outil) => familles.find((f) => f.outils.includes(outil));
+
+/**
+ * Outils réellement filtrés : ceux des familles cochées + les outils cochés
+ * un par un. Un élément reste s'il possède au moins un de ces outils.
+ */
+export function outilsChoisis(famillesCochees, outilsCoches) {
+  return valeursUniques([...famillesCochees.flatMap((id) => familleParId(id)?.outils ?? []), ...outilsCoches]);
+}
+
+/**
+ * Cocher / décocher une famille ou un outil ; renvoie { famille, outil } normalisés :
+ * - famille cochée = tous ses outils (ses outils cochés un par un sont retirés) ;
+ * - décocher un outil d'une famille cochée = cocher ses autres outils ;
+ * - cocher le dernier outil d'une famille = cocher la famille.
+ */
+export function basculerFamille(id, famille, outil) {
+  const f = familleParId(id);
+  if (famille.includes(id)) return { famille: famille.filter((x) => x !== id), outil };
+  return { famille: [...famille, id], outil: outil.filter((o) => !f.outils.includes(o)) };
+}
+
+export function basculerOutil(o, famille, outil) {
+  const f = familleDeOutil(o);
+  if (f && famille.includes(f.id)) {
+    return {
+      famille: famille.filter((x) => x !== f.id),
+      outil: [...outil, ...f.outils.filter((x) => x !== o)],
+    };
+  }
+  if (outil.includes(o)) return { famille, outil: outil.filter((x) => x !== o) };
+  const suivant = [...outil, o];
+  if (f && f.outils.every((x) => suivant.includes(x))) {
+    return { famille: [...famille, f.id], outil: suivant.filter((x) => !f.outils.includes(x)) };
+  }
+  return { famille, outil: suivant };
+}
+
+/**
+ * Nombre d'éléments qui possèdent au moins un des outils donnés, compte tenu
+ * des AUTRES filtres (catégorie, contexte, année).
+ */
+export function compterOutils(liste, filtres) {
+  return elements.filter(
+    (e) => correspond(e, filtres, "outil") && facettes.outil.valeurs(e).some((o) => liste.includes(o)),
+  ).length;
+}
+
 export const facettes = {
   cat: {
     legende: "Catégorie",
     valeurs: (e) => [categories[e.categorie].chemin],
     options: Object.values(categories).map((c) => ({ valeur: c.chemin, label: c.pluriel })),
   },
+  // Outils : affichés par familles (voir plus bas) ; les valeurs à compléter
+  // (« [Outil 1] »…) ne sont ni des options, ni comptées
   outil: {
-    legende: "Outils",
-    valeurs: (e) => e.outils ?? [],
-    options: valeursUniques(elements.flatMap((e) => e.outils ?? [])).map((o) => ({ valeur: o, label: o })),
+    legende: "Famille d'outils",
+    valeurs: (e) => (e.outils ?? []).filter(outilReel),
+    options: outilsUtilises.map((o) => ({ valeur: o, label: o })),
   },
   contexte: {
     legende: "Contexte",

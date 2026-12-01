@@ -73,6 +73,9 @@ Nouveautés (badge NOUVEAU), Les plus demandées (badge TOP), page catégorie av
 et tri, ajout rapide, mini-panier, bloc « En bref », « Souvent sélectionné avec »,
 « Récemment consultés », parcours 01 Sélection → 02 Coordonnées → 03 Envoi.
 Cartes projet : rôle en pastille noire + outils en pastilles contour.
+Catalogue : filtre « Famille d'outils » (src/data/familles-outils.json, seule source ; famille « Autres » calculée,
+valeurs [entre crochets] exclues) : familles dépliables, outils cochables, case indéterminée, URL ?famille=…&outil=… ;
+puces des filtres actifs ; encart « Composez votre sélection » en bande pleine largeur entre Projets et Expertises.
 Carnet de route (/passions/carnet-de-route, page phare de H-02 Voyages) : carte des lieux
 (src/data/voyages.json, L-00 Arras départ, puis un lieu par ville), fond public/carte/monde.svg en projection Equal Earth
 (src/lib/projection.js, aucun service de carte externe), repères = boutons, filtres France / Étranger,

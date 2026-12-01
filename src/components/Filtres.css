@@ -79,3 +79,58 @@
   outline-offset: var(--focus-decalage);
   box-shadow: var(--focus-anneau);
 }
+
+/* ---------- Familles d'outils (catalogue) ---------- */
+.famille-filtre__ligne {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.famille-filtre__ligne .case-filtre {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+/* Chevron : cible de 32 px, tourne quand la famille est ouverte */
+.famille-filtre__ouvrir {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-texte);
+  cursor: pointer;
+}
+
+.famille-filtre__ouvrir svg {
+  transition: transform var(--transition);
+}
+
+.famille-filtre__ouvrir[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.famille-filtre__outils {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-1) 40px var(--space-2) 32px;
+}
+
+.famille-filtre__outils[hidden] {
+  display: none;
+}
+
+.famille-filtre__outils .case-filtre {
+  font-size: var(--text-petit);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .famille-filtre__ouvrir svg {
+    transition: none;
+  }
+}

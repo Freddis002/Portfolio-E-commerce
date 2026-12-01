@@ -1,15 +1,22 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { LayoutGrid, List, SlidersHorizontal } from "lucide-react";
+import { LayoutGrid, List, SlidersHorizontal, X } from "lucide-react";
 import profil from "../data/profil.json";
 import {
+  basculerFamille,
+  basculerOutil,
   categories,
   compterOption,
+  compterOutils,
+  contextes,
   deuxChiffres,
   elements,
   elementsDe,
   facettes,
+  familleParId,
+  familles,
   filtrer,
+  outilsChoisis,
   trier,
   tris,
 } from "../data/catalogue";
@@ -19,7 +26,7 @@ import { ldFilAriane, metaPage } from "../lib/seo";
 import Bouton from "../components/Bouton";
 import CarteProduit from "../components/CarteProduit";
 import FilAriane from "../components/FilAriane";
-import { CaseFiltre, GroupeFiltres } from "../components/Filtres";
+import { CaseFiltre, FiltreFamilles, GroupeFiltres } from "../components/Filtres";
 import PanneauLateral from "../components/PanneauLateral";
 import RecemmentConsultes from "../components/RecemmentConsultes";
 import PointFinal from "../components/PointFinal";
@@ -42,18 +49,20 @@ const FIL_CATALOGUE = [{ label: "Accueil", to: "/" }, { label: "Catalogue" }];
 /* ---------- État de la page ↔ paramètres d'URL ---------- */
 
 const TOUTES_CATEGORIES = Object.values(categories).map((c) => c.chemin);
-const FACETTES_SECONDAIRES = ["outil", "contexte", "annee"];
+const FACETTES_SECONDAIRES = ["famille", "outil", "contexte", "annee"];
 
 /**
- * Lit l'état des filtres dans l'URL, ex. ?cat=projets,expertises&tri=recents&vue=liste
+ * Lit l'état des filtres dans l'URL, ex. ?cat=projets,expertises&famille=reseaux&outil=Figma
  * - cat absent : toutes les catégories cochées ; « cat= » (vide) : aucune
- * - outil, contexte, annee absents : aucun filtre
+ * - famille (familles d'outils cochées), outil (outils cochés un par un),
+ *   contexte, annee absents : aucun filtre
  */
 function lireUrl(params) {
   const liste = (cle) => (params.get(cle) ?? "").split(",").filter(Boolean);
   const tri = params.get("tri");
   return {
     cat: params.has("cat") ? TOUTES_CATEGORIES.filter((c) => liste("cat").includes(c)) : TOUTES_CATEGORIES,
+    famille: liste("famille").filter((id) => familleParId(id)),
     outil: liste("outil"),
     contexte: liste("contexte"),
     annee: liste("annee"),
@@ -102,10 +111,20 @@ export default function Catalogue() {
   };
 
   const toutEffacer = () =>
-    mettreAJour({ cat: TOUTES_CATEGORIES, outil: [], contexte: [], annee: [] });
+    mettreAJour({ cat: TOUTES_CATEGORIES, famille: [], outil: [], contexte: [], annee: [] });
+
+  // Familles d'outils : règles de bascule dans data/catalogue.js
+  const choisirFamille = (id) => mettreAJour(basculerFamille(id, etat.famille, etat.outil));
+  const choisirOutil = (o) => mettreAJour(basculerOutil(o, etat.famille, etat.outil));
 
   // Résultats filtrés puis triés
-  const filtres = { cat: etat.cat, outil: etat.outil, contexte: etat.contexte, annee: etat.annee };
+  // Familles + outils cochés → liste des outils filtrés (au moins un d'entre eux)
+  const filtres = {
+    cat: etat.cat,
+    outil: outilsChoisis(etat.famille, etat.outil),
+    contexte: etat.contexte,
+    annee: etat.annee,
+  };
   const resultats = etat.cat.length ? trier(filtrer(elements, filtres), etat.tri) : [];
   const de = (categorie) => resultats.filter((e) => e.categorie === categorie);
   const projets = de("projet");
@@ -127,7 +146,13 @@ export default function Catalogue() {
   );
 
   const casesFiltres = (
-    <ListeFiltres etat={etat} filtres={filtres} onBasculer={basculerFiltre} />
+    <ListeFiltres
+      etat={etat}
+      filtres={filtres}
+      onBasculer={basculerFiltre}
+      onFamille={choisirFamille}
+      onOutil={choisirOutil}
+    />
   );
 
   const nbResultats = `${deuxChiffres(resultats.length)} résultat${resultats.length > 1 ? "s" : ""}`;
@@ -210,6 +235,8 @@ export default function Catalogue() {
             </div>
           </div>
 
+          <FiltresActifs etat={etat} onRetirer={mettreAJour} onToutEffacer={toutEffacer} />
+
           {/* Projets : vitrine (le premier en grand) */}
           {projets.length > 0 && (
             <GroupeResultats id="cat-projets" titre="Projets" nombre={projets.length}>
@@ -224,20 +251,24 @@ export default function Catalogue() {
                         : carte(e, { avecTexte: false })}
                     </div>
                   ))}
-                  <Link to="/selection" className="catalogue__encart">
-                    <span className="catalogue__encart-etapes">
-                      01 Sélection → 02 Coordonnées → 03 Envoi
-                    </span>
-                    <span className="catalogue__encart-titre">
-                      Composez votre sélection, puis parlons-en.
-                    </span>
-                    <span className="catalogue__encart-cta">
-                      Voir ma sélection ({count}) <span aria-hidden="true">→</span>
-                    </span>
-                  </Link>
                 </div>
               )}
             </GroupeResultats>
+          )}
+
+          {/* Encart « Ma sélection » : pleine largeur, entre Projets et Expertises */}
+          {resultats.length > 0 && (
+            <section className="catalogue__encart" aria-labelledby="cat-encart">
+              <div className="catalogue__encart-textes">
+                <p className="catalogue__encart-etapes">01 Sélection → 02 Coordonnées → 03 Envoi</p>
+                <h2 id="cat-encart" className="catalogue__encart-titre">
+                  Composez votre sélection, puis parlons-en.
+                </h2>
+              </div>
+              <Link to="/selection" className="catalogue__encart-cta">
+                Voir ma sélection ({count}) <span aria-hidden="true">→</span>
+              </Link>
+            </section>
           )}
 
           {/* Expertises : liste numérotée */}
@@ -300,8 +331,20 @@ export default function Catalogue() {
 
 /* ---------- Sous-composants de la page ---------- */
 
-function ListeFiltres({ etat, filtres, onBasculer }) {
-  return Object.entries(facettes).map(([cle, facette]) => (
+function ListeFiltres({ etat, filtres, onBasculer, onFamille, onOutil }) {
+  return Object.entries(facettes).map(([cle, facette]) =>
+    cle === "outil" ? (
+      <FiltreFamilles
+        key={cle}
+        familles={familles}
+        familleCochee={(id) => etat.famille.includes(id)}
+        outilCoche={(o) => etat.outil.includes(o)}
+        compterFamille={(f) => compterOutils(f.outils, filtres)}
+        compterOutil={(o) => compterOutils([o], filtres)}
+        onFamille={onFamille}
+        onOutil={onOutil}
+      />
+    ) : (
     <GroupeFiltres key={cle} legende={facette.legende}>
       {facette.options.map((o) => (
         <CaseFiltre
@@ -313,7 +356,44 @@ function ListeFiltres({ etat, filtres, onBasculer }) {
         />
       ))}
     </GroupeFiltres>
-  ));
+    ),
+  );
+}
+
+/**
+ * Puces des filtres actifs (familles, outils, contexte, année), au-dessus des
+ * résultats : chacune retire son filtre ; « Tout effacer » les retire toutes.
+ */
+function FiltresActifs({ etat, onRetirer, onToutEffacer }) {
+  const puces = [
+    ...etat.famille.map((id) => ({ cle: "famille", valeur: id, label: familleParId(id).libelle })),
+    ...etat.outil.map((o) => ({ cle: "outil", valeur: o, label: o })),
+    ...etat.contexte.map((c) => ({ cle: "contexte", valeur: c, label: contextes[c] ?? c })),
+    ...etat.annee.map((a) => ({ cle: "annee", valeur: a, label: a })),
+  ];
+  if (puces.length === 0) return null;
+  return (
+    <div className="catalogue__actifs">
+      <ul className="catalogue__puces" aria-label="Filtres actifs">
+        {puces.map((p) => (
+          <li key={`${p.cle}-${p.valeur}`}>
+            <button
+              type="button"
+              className="catalogue__puce"
+              onClick={() => onRetirer({ [p.cle]: etat[p.cle].filter((v) => v !== p.valeur) })}
+            >
+              <span className="visuellement-cache">Retirer le filtre </span>
+              {p.label}
+              <X size={16} strokeWidth={1.5} aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <Bouton variante="lien" taille="s" onClick={onToutEffacer}>
+        Tout effacer
+      </Bouton>
+    </div>
+  );
 }
 
 function GroupeResultats({ id, titre, nombre, children }) {

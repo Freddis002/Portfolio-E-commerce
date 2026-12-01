@@ -218,24 +218,28 @@
   justify-content: space-between;
 }
 
-/* Encart noir vers « Ma sélection » */
+/* Encart noir vers « Ma sélection » : bande pleine largeur entre Projets et Expertises */
 .catalogue__encart {
-  grid-column: span 2;
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-5);
+  align-items: center;
+  gap: var(--space-5) var(--space-6);
   padding: var(--space-6);
   background: var(--color-noir);
   color: var(--color-blanc);
-  text-decoration: none;
 }
 
-.catalogue__encart:hover {
-  color: var(--color-blanc);
+/* Le titre passe à la ligne s'il le faut, le bouton reste à droite */
+.catalogue__encart-textes {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .catalogue__encart-etapes {
+  margin: 0;
   font-family: var(--font-mono);
   font-size: var(--text-mono-s);
   letter-spacing: var(--tracking-label);
@@ -244,20 +248,76 @@
 }
 
 .catalogue__encart-titre {
+  margin: 0;
   font-size: 28px;
   font-weight: var(--weight-titre);
   font-variation-settings: "wdth" var(--wdth-titre);
   line-height: 1.15;
 }
 
+/* Lien-bouton contour Blanc Papier */
 .catalogue__encart-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: var(--hauteur-bouton);
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-blanc);
+  color: var(--color-blanc);
   font-weight: var(--weight-bold);
-  text-underline-offset: 4px;
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
 }
 
-.catalogue__encart:hover .catalogue__encart-cta {
-  color: var(--color-orange);
-  text-decoration: underline;
+.catalogue__encart-cta:hover {
+  background: var(--color-blanc);
+  color: var(--color-noir);
+}
+
+/* ---------- Filtres actifs (puces) ---------- */
+.catalogue__actifs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: calc(var(--space-5) - var(--space-7));
+}
+
+.catalogue__puces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.catalogue__puce {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 32px;
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border: 1px solid var(--color-noir);
+  border-radius: var(--radius-pastille);
+  background: transparent;
+  color: var(--color-texte);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-xs);
+  letter-spacing: var(--tracking-pastille);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.catalogue__puce:hover {
+  background: var(--color-noir);
+  color: var(--color-blanc);
 }
 
 /* Listes en ligne (expertises, et vue liste) */
@@ -448,13 +508,19 @@
     flex-grow: 1;
   }
 
+  /* Encart empilé, bouton pleine largeur */
   .catalogue__encart {
-    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: stretch;
     padding: var(--space-5);
   }
 
   .catalogue__encart-titre {
     font-size: 22px;
+  }
+
+  .catalogue__encart-cta {
+    justify-content: center;
   }
 
   .catalogue__carres {
