@@ -304,14 +304,18 @@
       ],
       "passions": []
     },
-    "_jeu": "Bloc « Testez le jeu » de la fiche. Commandes vérifiées dans le code du jeu (public/jeux/athenes-432/) : mode libre ; touches lues par position (Z Q S D en AZERTY).",
+    "_jeu": "Bloc « Testez le jeu » de la fiche. url : adresse COMPLÈTE du fichier (…/index.html) : Vite en développement et Apache (redirection des adresses en /) ne servent pas l'adresse du dossier. Commandes vérifiées dans le code du jeu : mode libre ; touches lues par position (Z Q S D en AZERTY).",
     "jeu": {
-      "url": "/jeux/athenes-432/",
+      "url": "/jeux/athenes-432/index.html",
       "resume": "5 quêtes dans l'Athènes de Périclès : la Pnyx, l'Agora, l'Héliée, le Parthénon et le Céramique, avec un défi à chaque étape.",
       "commandesClavier": [
         [
           "Z Q S D",
-          "Marcher (ou flèches : avancer, reculer, tourner)"
+          "Marcher"
+        ],
+        [
+          "↑ ↓ ← →",
+          "Avancer, reculer, tourner"
         ],
         [
           "Clic + glisser",

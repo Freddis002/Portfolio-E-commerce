@@ -83,6 +83,13 @@
   color: var(--color-blanc);
 }
 
+/* Touches fléchées : symbole plus lisible dans la police du site */
+.bloc-jeu kbd.bloc-jeu__fleche {
+  font-family: var(--font-sans);
+  font-size: var(--text-petit);
+  line-height: 1.4;
+}
+
 /* Clavier sur ordinateur, gestes sur écran tactile */
 .bloc-jeu__commandes--tactile {
   display: none;

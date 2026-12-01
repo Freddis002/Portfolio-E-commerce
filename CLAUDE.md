@@ -16,7 +16,8 @@ Trois catégories, 15 éléments, chacun avec une fiche façon page produit :
     et les cartes), « avancement » (étapes fait / en-cours / a-venir), « galerie » (extraits, photos dans
     photos-originales/projets/mirrora/), « parcours » (étapes du parcours client)
   - P-06 Athènes 432 : jeu 3D éducatif, présenté comme un test de l'IA (développé avec Claude) ; champ
-    « jeu » de projets.json ; jeu publié dans public/jeux/athenes-432/ (noindex, aucune ressource externe,
+    « jeu » de projets.json (jeu.url = adresse complète du fichier, …/index.html : ni Vite ni Apache ne servent
+    l'adresse du dossier) ; jeu publié dans public/jeux/athenes-432/ (noindex, aucune ressource externe,
     aucune sauvegarde) et chargé au clic seulement, dans une iframe plein écran (bloc « Testez le jeu »)
   - Jeu : source dans jeux-sources/ (non versionné, non publié) ; .htaccess autorise /jeux/ dans un cadre du
     site seulement ; CSP propre aux pages /jeux/ (scripts du site + empreintes, connect-src none) ;

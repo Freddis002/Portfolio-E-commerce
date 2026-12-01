@@ -926,7 +926,7 @@ function closeCard(){
 function showIntro(){
   showCard('<p class="eyebrow">Histoire · Seconde · Le monde méditerranéen antique</p><h1>Athènes, 432 av. J.-C.</h1>' +
     '<p>Une visite guidée en cinq scènes animées : un débat à l\'assemblée, un ostracisme, un procès, le chantier du Parthénon et l\'atelier d\'un potier. Chaque scène se termine par un défi à relever ensemble.</p>' +
-    '<dl class="keys"><dt>Visite guidée</dt><dd>Espace pour mettre en pause, flèches gauche et droite pour changer de plan</dd><dt>Mode libre</dt><dd>Z Q S D pour marcher, souris pour regarder, E pour examiner un lieu ; sur mobile, pouce gauche pour marcher et pouce droit pour regarder</dd></dl>' +
+    '<dl class="keys"><dt>Visite guidée</dt><dd>Espace pour mettre en pause, flèches gauche et droite pour changer de plan</dd><dt>Mode libre</dt><dd>Z Q S D pour marcher, ou les flèches pour avancer, reculer et tourner ; cliquer-glisser pour regarder autour de soi ; E pour examiner un lieu ; Maj pour courir. Sur mobile : pouce gauche pour marcher, pouce droit pour regarder, bouton à l\'écran pour examiner un lieu</dd></dl>' +
     '<div class="actions"><button class="btn" type="button" id="go">' + 'Lancer la visite guidée' + '</button><button class="btn ghost" type="button" id="free">Explorer librement</button><a class="btn ghost" href="/projets/athenes-432" target="_top" style="text-decoration:none">← Retour au portfolio</a></div>');
   $('#go').onclick = function(){ started = true; setMode('guide'); closeCard(); };
   $('#free').onclick = function(){ started = true; setMode('libre'); closeCard(); };

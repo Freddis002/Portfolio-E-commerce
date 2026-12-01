@@ -15,7 +15,20 @@ import "./BlocJeu.css";
  *   (pointer: coarse) : les deux listes sont dans le HTML, le CSS choisit.
  */
 
-// « Z Q S D » → une touche par lettre ; « Maj », « Clic + glisser »… → une seule étiquette
+// Flèches : dessinées en touches, mais lues en toutes lettres par les lecteurs d'écran
+const FLECHES = { "↑": "flèche haut", "↓": "flèche bas", "←": "flèche gauche", "→": "flèche droite" };
+
+function Touche({ texte }) {
+  if (!FLECHES[texte]) return <kbd>{texte}</kbd>;
+  return (
+    <kbd className="bloc-jeu__fleche">
+      <span aria-hidden="true">{texte}</span>
+      <span className="visuellement-cache">{FLECHES[texte]}</span>
+    </kbd>
+  );
+}
+
+// « Z Q S D », « ↑ ↓ ← → » → une touche par caractère ; « Maj », « Clic + glisser »… → une seule étiquette
 function Touches({ texte }) {
   const lettres = texte.split(" ");
   const parLettre = lettres.length > 1 && lettres.every((l) => l.length === 1);
@@ -23,11 +36,11 @@ function Touches({ texte }) {
     lettres.map((l, i) => (
       <span key={l}>
         {i > 0 && " "}
-        <kbd>{l}</kbd>
+        <Touche texte={l} />
       </span>
     ))
   ) : (
-    <kbd>{texte}</kbd>
+    <Touche texte={texte} />
   );
 }
 
