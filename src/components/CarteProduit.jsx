@@ -129,6 +129,13 @@ export default function CarteProduit({
                 {element.roleCourt}
               </span>
             )}
+            {/* Projet jouable (champ « jeu ») : badge à la place des outils ; pas un lien,
+                toute la zone mène à la fiche, où se trouve « Lancer le jeu » */}
+            {element.jeu ? (
+              <Badge>
+                <span aria-hidden="true">▶ </span>Jouable
+              </Badge>
+            ) : (
             <span className="carte__mini-outils">
               {element.contexte === "personnel" ? (
                 "Projet personnel"
@@ -147,6 +154,7 @@ export default function CarteProduit({
                 </>
               )}
             </span>
+            )}
           </span>
         </Link>
         <BoutonAjout ajoute={ajoute} onClick={onBasculer} titre={element.titre} symbole />

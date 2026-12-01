@@ -33,6 +33,7 @@
       "top": false
     },
     "rangNouveaute": 3,
+    "rangUne": 2,
     "classement": null,
     "ordre": 1,
     "liens": {
@@ -80,6 +81,7 @@
       "nouveau": false,
       "top": true
     },
+    "rangUne": 0,
     "classement": null,
     "ordre": 2,
     "liens": {
@@ -123,6 +125,7 @@
       "nouveau": true,
       "top": false
     },
+    "rangUne": 3,
     "classement": null,
     "ordre": 3,
     "_commentaire": "À COMPLÉTER : expertises mobilisées par ce projet (liens.expertises)",
@@ -161,6 +164,7 @@
       "nouveau": false,
       "top": false
     },
+    "rangUne": 4,
     "classement": null,
     "ordre": 4,
     "_commentaire": "À COMPLÉTER : expertises mobilisées par ce projet (liens.expertises)",
@@ -295,6 +299,7 @@
       "top": false
     },
     "rangNouveaute": 1,
+    "rangUne": 1,
     "classement": null,
     "ordre": 6,
     "liens": {

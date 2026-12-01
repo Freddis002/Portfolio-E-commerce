@@ -50,9 +50,13 @@ const nouveautes = elements
   .sort((a, b) => a.rangNouveaute - b.rangNouveaute)
   .slice(0, 4);
 const plusDemandees = trier(elementsDe("expertise"), "demandes");
-// Projets à la une : le premier en grande carte, les 3 suivants dans la colonne
-const [projetVedette, ...suivants] = trier(elementsDe("projet"), "pertinence");
-const autresProjets = suivants.slice(0, 3);
+// Projets à la une, choisis dans projets.json par « rangUne » : 0 = grande carte,
+// 1 à 4 = colonne « Aussi dans la collection » ; sans rangUne : absent de la section
+const projetsUne = elementsDe("projet")
+  .filter((e) => Number.isInteger(e.rangUne))
+  .sort((a, b) => a.rangUne - b.rangUne);
+const projetVedette = projetsUne.find((e) => e.rangUne === 0);
+const autresProjets = projetsUne.filter((e) => e.rangUne >= 1).slice(0, 4);
 // Carte À propos : bilan du parcours, compté depuis src/data/a-propos.json
 const nbEtapes = (type) => aPropos.parcours.filter((e) => e.type === type).length;
 // (espaces insécables \u00a0 : le chiffre ne reste jamais seul en fin de ligne)

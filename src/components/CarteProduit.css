@@ -247,6 +247,12 @@
   padding-top: var(--space-1);
 }
 
+/* Badge « ▶ JOUABLE » des lignes compactes : même style que NOUVEAU / TOP, en 10 px */
+.carte__mini-meta .badge {
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
 .carte__mini-outils {
   font-family: var(--font-mono);
   font-size: var(--text-mono-xs);
