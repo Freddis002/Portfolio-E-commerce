@@ -1,3 +1,6 @@
+import IllustrationE01 from "./IllustrationE01";
+import IllustrationE02 from "./IllustrationE02";
+import IllustrationE03 from "./IllustrationE03";
 import IllustrationE04 from "./IllustrationE04";
 import IllustrationE05 from "./IllustrationE05";
 import IllustrationP01 from "./IllustrationP01";
@@ -12,7 +15,7 @@ import { IllustrationH01, IllustrationH02, IllustrationH03, IllustrationH04 } fr
 /*
  * Illustrations des éléments du catalogue, par référence.
  * CarteProduit affiche celle de l'élément : zone visuel 16:9 des cartes,
- * vignette carrée (prop cadrage="1:1") des cartes « mini ».
+ * vignette carrée (prop cadrage="1:1") : l'objet principal SEUL (groupes <g>), centré.
  * Un élément absent de cette liste garde l'emplacement hachuré.
  */
 export const ILLUSTRATIONS_ELEMENTS = {
@@ -23,6 +26,9 @@ export const ILLUSTRATIONS_ELEMENTS = {
   "P-05": IllustrationP05,
   "P-06": IllustrationP06,
   "P-07": IllustrationP07,
+  "E-01": IllustrationE01,
+  "E-02": IllustrationE02,
+  "E-03": IllustrationE03,
   "E-04": IllustrationE04,
   "E-05": IllustrationE05,
   // Passions : un objet de l'illustration Passions, toujours en cadrage carré
