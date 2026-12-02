@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useEstMobile } from "../lib/fiche";
 import ImageEmplacement from "./ImageEmplacement";
 import { Badge } from "./Etiquettes";
+import LienCapture from "./LienCapture";
 import Photo from "./Photo";
 import "./GalerieProjet.css";
 
@@ -12,7 +13,7 @@ const deux = (n) => String(n).padStart(2, "0");
  * - Desktop et tablette : grand visuel 16:10 + miniatures cliquables.
  * - Mobile : rail horizontal qu'on fait glisser du doigt (le visuel suivant
  *   dépasse à droite pour inviter au geste), comme sur la maquette mobile.
- * - visuels (facultatif) : vraies captures publiées [{ photo, legende, alt }],
+ * - visuels (facultatif) : vraies captures publiées [{ photo, legende, alt, url }],
  *   recadrées en 16:10 et ancrées en haut ; le compteur suit leur nombre.
  * - illustration (facultatif) : composant affiché seul si le projet prévoit des
  *   visuels mais qu'aucun n'est encore publié.
@@ -66,7 +67,11 @@ export default function GalerieProjet({ nombre = 4, badges, visuels, illustratio
           />
           {superposes}
         </div>
-        <figcaption className="galerie-projet__legende label-mono">{photos[i].legende}</figcaption>
+        {/* Légende, puis lien vers la vraie page (il suit l'image affichée) */}
+        <figcaption className="galerie-projet__legende">
+          <span className="label-mono">{photos[i].legende}</span>
+          <LienCapture url={photos[i].url} legende={photos[i].legende} />
+        </figcaption>
       </figure>
     ) : (
       <ImageEmplacement type={`Visuel ${deux(i + 1)}`} ratio="16:10">

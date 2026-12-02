@@ -1,0 +1,16 @@
+/* Lien « Voir la fiche en ligne ↗ » sous la légende d'une capture */
+.lien-capture {
+  display: inline-block;
+  margin-top: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--text-petit);
+  font-weight: var(--weight-bold);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--color-texte);
+  text-underline-offset: 4px;
+}
+
+.lien-capture:hover {
+  color: var(--color-lien-survol);
+}

@@ -13,6 +13,7 @@ import EnBref from "../components/EnBref";
 import EnteteSection from "../components/EnteteSection";
 import { Badge, Pastilles } from "../components/Etiquettes";
 import FilAriane from "../components/FilAriane";
+import LienCapture from "../components/LienCapture";
 import GalerieProjet from "../components/GalerieProjet";
 import ImageEmplacement from "../components/ImageEmplacement";
 import Photo from "../components/Photo";
@@ -207,7 +208,10 @@ export default function FicheProjet({ loaderData: projet }) {
                 <li key={g.src}>
                   <figure className="fiche__extrait">
                     <Photo src={g.photo.src} alt={g.alt} largeur={g.photo.largeur} hauteur={g.photo.hauteur} />
-                    <figcaption className="label-mono">{g.legende}</figcaption>
+                    <figcaption>
+                      <span className="label-mono">{g.legende}</span>
+                      <LienCapture url={g.url} legende={g.legende} />
+                    </figcaption>
                   </figure>
                 </li>
               ))}
@@ -217,7 +221,10 @@ export default function FicheProjet({ loaderData: projet }) {
             .map((g) => (
               <figure key={g.src} className="fiche__extrait fiche__extrait--portrait">
                 <Photo src={g.photo.src} alt={g.alt} largeur={g.photo.largeur} hauteur={g.photo.hauteur} />
-                <figcaption className="label-mono">{g.legende}</figcaption>
+                <figcaption>
+                      <span className="label-mono">{g.legende}</span>
+                      <LienCapture url={g.url} legende={g.legende} />
+                    </figcaption>
               </figure>
             ))}
         </section>

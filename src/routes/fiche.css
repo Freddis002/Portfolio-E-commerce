@@ -197,6 +197,9 @@
 }
 
 .fiche__extrait figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   margin-top: var(--space-2);
 }
 

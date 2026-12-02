@@ -85,27 +85,31 @@
         "libelle": "fiches produits optimisées SEO"
       }
     ],
-    "_visuels": "Carrousel du haut de la fiche : captures de photos-originales/projets/mon-grossiste-auto/ publiées par « npm run photos ». Une capture absente est ignorée ; sans aucune, l'illustration du projet.",
+    "_visuels": "Carrousel du haut de la fiche : captures de photos-originales/projets/mon-grossiste-auto/ publiées par « npm run photos ». Une capture absente est ignorée ; sans aucune, l'illustration du projet. url (facultatif) : lien « Voir la fiche en ligne » sous la légende de l'image active.",
     "visuels": [
       {
         "src": "/photos/projets/mon-grossiste-auto/fiche-1-haut",
         "legende": "Fiche produit · Nettoyant FAP et Turbo Bardahl",
-        "alt": "Capture de la fiche produit Nettoyant FAP et Turbo Diesel Bardahl sur mongrossisteauto.com"
+        "alt": "Capture de la fiche produit Nettoyant FAP et Turbo Diesel Bardahl sur mongrossisteauto.com",
+        "url": "https://mongrossisteauto.com/2490-nettoyant-fap-et-turbo-diesel-1l-bardahl-3266720010003.html"
       },
       {
         "src": "/photos/projets/mon-grossiste-auto/fiche-2-haut",
         "legende": "Fiche produit · Anti-bactérien gasoil Bardahl",
-        "alt": "Capture de la fiche produit Anti-bactérien gasoil Bardahl sur mongrossisteauto.com"
+        "alt": "Capture de la fiche produit Anti-bactérien gasoil Bardahl sur mongrossisteauto.com",
+        "url": "https://mongrossisteauto.com/48-anti-bacterien-gasoil-diesel-bardahl-3266720010669.html"
       },
       {
         "src": "/photos/projets/mon-grossiste-auto/fiche-3-haut",
         "legende": "Fiche produit · Loctite 243",
-        "alt": "Capture de la fiche produit Loctite 243 sur mongrossisteauto.com"
+        "alt": "Capture de la fiche produit Loctite 243 sur mongrossisteauto.com",
+        "url": "https://mongrossisteauto.com/8-loctite-243-frein-filet-moyen-5ml-loctite-5010266001234.html"
       },
       {
         "src": "/photos/projets/mon-grossiste-auto/01-accueil",
         "legende": "Le site aujourd'hui",
-        "alt": "Capture de la page d'accueil de mongrossisteauto.com"
+        "alt": "Capture de la page d'accueil de mongrossisteauto.com",
+        "url": "https://mongrossisteauto.com/"
       }
     ],
     "_enImages": "Section sous le récit. format « portrait » : capture mobile, cadre étroit centré après la grille.",
@@ -116,17 +120,20 @@
         {
           "src": "/photos/projets/mon-grossiste-auto/fiche-1-description",
           "legende": "Nettoyant FAP et Turbo Bardahl",
-          "alt": "Description rédigée de la fiche Nettoyant FAP et Turbo Diesel Bardahl : titres, bénéfices et avantages du produit"
+          "alt": "Description rédigée de la fiche Nettoyant FAP et Turbo Diesel Bardahl : titres, bénéfices et avantages du produit",
+          "url": "https://mongrossisteauto.com/2490-nettoyant-fap-et-turbo-diesel-1l-bardahl-3266720010003.html"
         },
         {
           "src": "/photos/projets/mon-grossiste-auto/fiche-2-description",
           "legende": "Anti-bactérien gasoil Bardahl",
-          "alt": "Description rédigée de la fiche Anti-bactérien gasoil Bardahl : titres, bénéfices et avantages du produit"
+          "alt": "Description rédigée de la fiche Anti-bactérien gasoil Bardahl : titres, bénéfices et avantages du produit",
+          "url": "https://mongrossisteauto.com/48-anti-bacterien-gasoil-diesel-bardahl-3266720010669.html"
         },
         {
           "src": "/photos/projets/mon-grossiste-auto/fiche-3-description",
           "legende": "Loctite 243",
-          "alt": "Description rédigée de la fiche Loctite 243 : titres, bénéfices et avantages du produit"
+          "alt": "Description rédigée de la fiche Loctite 243 : titres, bénéfices et avantages du produit",
+          "url": "https://mongrossisteauto.com/8-loctite-243-frein-filet-moyen-5ml-loctite-5010266001234.html"
         },
         {
           "src": "/photos/projets/mon-grossiste-auto/04-newsletter",
@@ -140,8 +147,9 @@
         },
         {
           "src": "/photos/projets/mon-grossiste-auto/08-fiche-produit-mobile",
-          "legende": "La même fiche sur mobile",
-          "alt": "Capture d'une fiche produit de mongrossisteauto.com sur téléphone",
+          "legende": "Fiche Nettoyant moteur ERC, sur mobile",
+          "alt": "Capture de la fiche produit Nettoyant moteur extrême 5+1 Diesel ERC sur mongrossisteauto.com, sur téléphone",
+          "url": "https://mongrossisteauto.com/60845-nettoyant-moteur-diesel-500ml-erc-4002332010449.html",
           "format": "portrait"
         }
       ]

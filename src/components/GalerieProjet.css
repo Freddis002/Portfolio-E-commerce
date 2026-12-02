@@ -130,6 +130,9 @@
 
 .galerie-projet__legende {
   margin-top: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .galerie-projet__miniature .galerie-projet__cadre {
