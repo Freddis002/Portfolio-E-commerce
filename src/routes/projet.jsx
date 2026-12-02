@@ -5,6 +5,7 @@ import { photoPubliee } from "../lib/photos";
 import { useSelection } from "../lib/selection";
 import BasDeFiche from "../components/BasDeFiche";
 import BlocJeu from "../components/BlocJeu";
+import BlocVideos from "../components/BlocVideos";
 import Bouton from "../components/Bouton";
 import BoutonAjout from "../components/BoutonAjout";
 import Depliable from "../components/Depliable";
@@ -15,6 +16,7 @@ import FilAriane from "../components/FilAriane";
 import GalerieProjet from "../components/GalerieProjet";
 import ImageEmplacement from "../components/ImageEmplacement";
 import Photo from "../components/Photo";
+import { ILLUSTRATIONS_ELEMENTS } from "../components/illustrations/elements";
 import PointFinal from "../components/PointFinal";
 import "./fiche.css";
 
@@ -47,6 +49,12 @@ export default function FicheProjet({ loaderData: projet }) {
   // Le lien n'apparaît que si une vraie adresse est renseignée
   const siteEnLigne = /^https?:\/\//.test(projet.siteEnLigne ?? "") ? projet.siteEnLigne : null;
   const enCours = projet.statut === "en-cours";
+  // Captures publiées (une capture absente est ignorée, sans laisser de trou)
+  const publiees = (liste) => (liste ?? []).map((v) => ({ ...v, photo: photoPubliee(v.src) })).filter((v) => v.photo);
+  const visuels = projet.visuels ? publiees(projet.visuels) : undefined;
+  const imagesBas = projet.enImages ? publiees(projet.enImages.images) : [];
+  // Durée courte pour la ligne mono : « 24 mois » (le détail reste dans « En bref »)
+  const dureeCourte = projet.duree?.split(" (")[0];
 
   return (
     <main id="contenu" className="fiche fiche--projet">
@@ -55,12 +63,16 @@ export default function FicheProjet({ loaderData: projet }) {
         <FilAriane court items={filFiche(projet)} />
         <div className="fiche__produit">
           <div className="fiche__visuel">
-            <GalerieProjet badges={{ ...projet.badges, enCours }} />
+            <GalerieProjet
+              badges={{ ...projet.badges, enCours }}
+              visuels={visuels}
+              illustration={ILLUSTRATIONS_ELEMENTS[projet.ref]}
+            />
           </div>
 
           <div className="fiche__resume">
             <p className="fiche__reference label-mono">
-              {[projet.ref, "Projet", projet.annee, projet.duree].filter(Boolean).join(" · ")}
+              {[projet.ref, "Projet", projet.annee, dureeCourte].filter(Boolean).join(" · ")}
               {enCours && <Badge type="en-cours" />}
             </p>
             {/* Mot de 10 lettres ou plus : taille réduite pour ne pas le couper */}
@@ -184,6 +196,36 @@ export default function FicheProjet({ loaderData: projet }) {
         </section>
       )}
 
+      {/* Captures commentées (champ « enImages ») : grille, puis capture mobile en portrait */}
+      {imagesBas.length > 0 && (
+        <section className="fiche__section conteneur" aria-labelledby="fiche-en-images">
+          <EnteteSection id="fiche-en-images" titre={projet.enImages.titre} intro={projet.enImages.intro} />
+          <ul className="fiche__extraits">
+            {imagesBas
+              .filter((g) => g.format !== "portrait")
+              .map((g) => (
+                <li key={g.src}>
+                  <figure className="fiche__extrait">
+                    <Photo src={g.photo.src} alt={g.alt} largeur={g.photo.largeur} hauteur={g.photo.hauteur} />
+                    <figcaption className="label-mono">{g.legende}</figcaption>
+                  </figure>
+                </li>
+              ))}
+          </ul>
+          {imagesBas
+            .filter((g) => g.format === "portrait")
+            .map((g) => (
+              <figure key={g.src} className="fiche__extrait fiche__extrait--portrait">
+                <Photo src={g.photo.src} alt={g.alt} largeur={g.photo.largeur} hauteur={g.photo.hauteur} />
+                <figcaption className="label-mono">{g.legende}</figcaption>
+              </figure>
+            ))}
+        </section>
+      )}
+
+      {/* Vidéos (champ « videos ») : liens seulement, aucun lecteur intégré */}
+      {projet.videos?.length > 0 && <BlocVideos videos={projet.videos} dossier={`/photos/projets/${projet.slug}`} />}
+
       {/* Résultats : uniquement s'ils sont réels et renseignés dans projets.json */}
       {projet.resultats.length > 0 && (
         <section className="fiche__resultats" aria-labelledby="fiche-resultats">
@@ -208,7 +250,7 @@ export default function FicheProjet({ loaderData: projet }) {
 
       {/* En images (sauf si le projet a déjà ses extraits) + outils et expertises mobilisés */}
       <section className="fiche__section fiche__images conteneur" aria-label="En images, outils et expertises">
-        {!projet.galerie && (
+        {!projet.galerie && !projet.enImages && (
           <div className="fiche__images-galerie">
             <h2 className="fiche__h3">En images</h2>
             <div className="fiche__captures">

@@ -85,3 +85,53 @@
   flex: 0 0 88%;
   scroll-snap-align: start;
 }
+
+/* ---------- Vraies captures (champ « visuels ») ---------- */
+.galerie-projet__figure {
+  margin: 0;
+}
+
+/* Cadre 16:10 : capture recadrée, ancrée en haut (en-tête du site visible) */
+.galerie-projet__cadre {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: var(--bordure);
+}
+
+.galerie-projet__photo,
+.galerie-projet__photo img {
+  display: block;
+  height: 100%;
+}
+
+.galerie-projet__photo img {
+  object-position: top center;
+}
+
+.galerie-projet__cadre > .galerie-projet__badges {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+}
+
+.galerie-projet__cadre > .galerie-projet__compteur {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-noir);
+  color: var(--color-blanc);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-xs);
+}
+
+.galerie-projet__legende {
+  margin-top: var(--space-2);
+}
+
+.galerie-projet__miniature .galerie-projet__cadre {
+  border: 0;
+}

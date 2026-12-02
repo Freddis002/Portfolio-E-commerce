@@ -186,6 +186,16 @@
   margin: 0;
 }
 
+/* Capture mobile : cadre portrait, 280 px au plus, centré sous la grille */
+.fiche__extrait--portrait {
+  max-width: 280px;
+  margin: var(--space-6) auto 0;
+}
+
+.fiche__extrait img {
+  border: var(--bordure);
+}
+
 .fiche__extrait figcaption {
   margin-top: var(--space-2);
 }

@@ -54,7 +54,7 @@
     "entreprise": "Market Shop",
     "categorie": "projet",
     "accroche": "Un catalogue de plus de 10 000 références, des fiches produits optimisées SEO et une présence sur eBay, Cdiscount et ManoMano, chez Market Shop à Hénin-Beaumont.",
-    "role": "[Rôle]",
+    "role": "Chargé de communication et marketing digital (alternance)",
     "roleCourt": "Chargé com & marketing digital",
     "ville": "Hénin-Beaumont",
     "outils": [
@@ -65,20 +65,100 @@
       "ManoMano",
       "TikTok",
       "Instagram",
-      "YouTube"
+      "YouTube",
+      "Montage vidéo"
     ],
-    "siteEnLigne": "[À COMPLÉTER]",
+    "siteEnLigne": "https://www.mongrossisteauto.com",
     "annee": "2022",
     "contexte": "professionnel",
-    "duree": "[durée]",
+    "duree": "24 mois (septembre 2022 – septembre 2024)",
     "recit": {
-      "contexte": "Lorem ipsum dolor sit amet : l’entreprise, son marché, la situation de départ.",
-      "problematique": "Lorem ipsum dolor sit amet : le problème à résoudre, en une phrase.",
-      "role": "Lorem ipsum dolor sit amet : périmètre, responsabilités, interlocuteurs.",
-      "demarche": "Lorem ipsum dolor sit amet : étapes clés, choix et arbitrages."
+      "contexte": "Market Shop, à Hénin-Beaumont, vend des pièces et accessoires auto sur mongrossisteauto.com, avec un catalogue de plus de 10 000 références.",
+      "problematique": "Rendre le catalogue plus visible en ligne : sur Google, sur les réseaux sociaux et sur les marketplaces.",
+      "role": "En alternance pendant deux ans : fiches produits, visuels, vidéos et marketplaces, de la création à la mise en ligne.",
+      "demarche": "Création de fiches produits optimisées pour le SEO. Création de visuels pour le site et les réseaux sociaux. Tournage et montage de vidéos (TikTok, Instagram, YouTube). Création des produits sur les marketplaces eBay, Cdiscount et ManoMano. Gestion des sites sous WordPress et PrestaShop, campagnes Soldes, French Days et Black Friday, newsletters."
     },
     "_resultats": "Uniquement des résultats réels et vérifiables, ex. { \"valeur\": \"…\", \"libelle\": \"…\" }. Liste vide = section masquée.",
-    "resultats": [],
+    "resultats": [
+      {
+        "valeur": "100+",
+        "libelle": "fiches produits optimisées SEO"
+      }
+    ],
+    "_visuels": "Carrousel du haut de la fiche : captures de photos-originales/projets/mon-grossiste-auto/ publiées par « npm run photos ». Une capture absente est ignorée ; sans aucune, l'illustration du projet.",
+    "visuels": [
+      {
+        "src": "/photos/projets/mon-grossiste-auto/fiche-1-haut",
+        "legende": "Fiche produit · Nettoyant FAP et Turbo Bardahl",
+        "alt": "Capture de la fiche produit Nettoyant FAP et Turbo Diesel Bardahl sur mongrossisteauto.com"
+      },
+      {
+        "src": "/photos/projets/mon-grossiste-auto/fiche-2-haut",
+        "legende": "Fiche produit · Anti-bactérien gasoil Bardahl",
+        "alt": "Capture de la fiche produit Anti-bactérien gasoil Bardahl sur mongrossisteauto.com"
+      },
+      {
+        "src": "/photos/projets/mon-grossiste-auto/fiche-3-haut",
+        "legende": "Fiche produit · Loctite 243",
+        "alt": "Capture de la fiche produit Loctite 243 sur mongrossisteauto.com"
+      },
+      {
+        "src": "/photos/projets/mon-grossiste-auto/01-accueil",
+        "legende": "Le site aujourd'hui",
+        "alt": "Capture de la page d'accueil de mongrossisteauto.com"
+      }
+    ],
+    "_enImages": "Section sous le récit. format « portrait » : capture mobile, cadre étroit centré après la grille.",
+    "enImages": {
+      "titre": "Fiches produits rédigées et optimisées",
+      "intro": "Des descriptions pensées pour le référencement : structure en titres, mots-clés du produit, bénéfices concrets.",
+      "images": [
+        {
+          "src": "/photos/projets/mon-grossiste-auto/fiche-1-description",
+          "legende": "Nettoyant FAP et Turbo Bardahl",
+          "alt": "Description rédigée de la fiche Nettoyant FAP et Turbo Diesel Bardahl : titres, bénéfices et avantages du produit"
+        },
+        {
+          "src": "/photos/projets/mon-grossiste-auto/fiche-2-description",
+          "legende": "Anti-bactérien gasoil Bardahl",
+          "alt": "Description rédigée de la fiche Anti-bactérien gasoil Bardahl : titres, bénéfices et avantages du produit"
+        },
+        {
+          "src": "/photos/projets/mon-grossiste-auto/fiche-3-description",
+          "legende": "Loctite 243",
+          "alt": "Description rédigée de la fiche Loctite 243 : titres, bénéfices et avantages du produit"
+        },
+        {
+          "src": "/photos/projets/mon-grossiste-auto/04-newsletter",
+          "legende": "Newsletter",
+          "alt": "Newsletter de Mon Grossiste Auto"
+        },
+        {
+          "src": "/photos/projets/mon-grossiste-auto/05-newsletter",
+          "legende": "Newsletter",
+          "alt": "Newsletter de Mon Grossiste Auto"
+        },
+        {
+          "src": "/photos/projets/mon-grossiste-auto/08-fiche-produit-mobile",
+          "legende": "La même fiche sur mobile",
+          "alt": "Capture d'une fiche produit de mongrossisteauto.com sur téléphone",
+          "format": "portrait"
+        }
+      ]
+    },
+    "_videos": "Bloc « Vidéos tournées et montées » : lien vers Instagram (aucun script ni iframe). image = vignette dans le dossier photos du projet.",
+    "videos": [
+      {
+        "titre": "Antigel gazole · Reel Instagram",
+        "url": "https://www.instagram.com/mongrossisteauto/reel/C1KOlM9CUjg/",
+        "image": "videos/01"
+      },
+      {
+        "titre": "Nettoyant jantes · Reel Instagram",
+        "url": "https://www.instagram.com/mongrossisteauto/reel/C7Eta4Kuy2z/",
+        "image": "videos/02"
+      }
+    ],
     "badges": {
       "nouveau": false,
       "top": true
