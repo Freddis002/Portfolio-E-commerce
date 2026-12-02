@@ -86,6 +86,9 @@ Photos : originaux dans photos-originales/ (hors Git), « npm run photos » publ
 des WebP/AVIF sans aucune métadonnée (ni EXIF ni GPS), et tient à jour src/data/photos.json (photos publiées
 et dimensions) : photoPubliee() de src/lib/photos.js affiche une photo dès qu'elle existe, sinon l'emplacement hachuré.
 Emplacements attendus : voir photos-originales/LISEZMOI.md.
+Visuels des éléments : VisuelElement (src/components) choisit la vraie photo, sinon l'illustration
+(ILLUSTRATIONS_ELEMENTS, cadrage 16:9 ou 1:1), sinon l'emplacement hachuré ; passions = un objet de
+l'illustration Passions (objets-passions.jsx, partagés avec la tuile), toujours en carré.
 Accueil, section « À découvrir » (maquette 14) : EventailPassions (cartes de jeu en 3D, carte active au survol
 et au focus) + BoiteAPropos (boîte produit en CSS 3D, un seul lien) ; sous 768 px, versions simples sans 3D.
 Nom : prenom « Frédéric » dans profil.json, affiché en capitales par CSS (logo, H1 accueil, boîte, image de partage).

@@ -14,20 +14,28 @@
   font-weight: var(--weight-bold);
 }
 
+/* Cartes de largeur égale (200 px minimum, 160 px en mobile : 2 colonnes) */
 .recents__liste {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--space-4);
 }
 
+.recents__liste > li {
+  display: flex;
+  min-width: 0;
+}
+
 .recents__lien {
+  flex-grow: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
   border: var(--bordure);
   color: var(--color-texte);
   text-decoration: none;
@@ -39,23 +47,62 @@
   border-color: var(--color-noir);
 }
 
-.recents__lien .image-emplacement {
-  width: 48px;
+/* Vignette carrée 56 × 56 : photo, illustration ou emplacement hachuré */
+.recents__vignette {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.recents__vignette > * {
+  width: 100%;
+  height: 100%;
+}
+
+.recents__vignette .image-emplacement {
   padding: 0;
 }
 
-.recents__lien .image-emplacement__legende {
+.recents__vignette .image-emplacement__legende {
   display: none;
 }
 
-.recents__ref {
+.recents__vignette img {
   display: block;
+}
+
+.recents__textes {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.recents__ref {
   font-family: var(--font-mono);
   font-size: var(--text-mono-xs);
+  letter-spacing: var(--tracking-label);
   color: var(--color-texte-secondaire);
 }
 
+/* Titre sur 2 lignes au plus, sans débordement */
 .recents__nom {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
   font-size: var(--text-petit);
   font-weight: var(--weight-semibold);
+  line-height: 1.3;
+}
+
+@media (max-width: 599px) {
+  .recents__liste {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--space-3);
+  }
 }

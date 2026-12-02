@@ -21,6 +21,17 @@
   background: var(--color-surface);
 }
 
+/* Cartes carrées (passions) : photo ou illustration en 1:1 */
+.carte__visuel--carre {
+  aspect-ratio: 1 / 1;
+}
+
+.carte__visuel picture,
+.carte__visuel img {
+  display: block;
+  height: 100%;
+}
+
 .carte__visuel .carte__badges {
   position: absolute;
   top: var(--space-3);

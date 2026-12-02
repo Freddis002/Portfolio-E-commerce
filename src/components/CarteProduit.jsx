@@ -4,6 +4,7 @@ import BoutonAjout from "./BoutonAjout";
 import ImageEmplacement from "./ImageEmplacement";
 import { Badge, Pastilles } from "./Etiquettes";
 import { ILLUSTRATIONS_ELEMENTS } from "./illustrations/elements";
+import VisuelElement, { aUnVisuel } from "./VisuelElement";
 import "./CarteProduit.css";
 
 /**
@@ -163,13 +164,13 @@ export default function CarteProduit({
   }
 
   const carre = variante === "carre";
-  // Illustration de l'élément (zone 16:9) ; sinon emplacement hachuré
-  const Illustration = !carre && ILLUSTRATIONS_ELEMENTS[element.ref];
+  // Visuel : vraie photo (passions) ou illustration, en 1:1 pour les cartes
+  // carrées et 16:9 sinon ; à défaut, emplacement hachuré
   return (
     <article className={`carte carte--${variante} ${imageRemplie ? "carte--image-remplie" : ""}`}>
-      {Illustration ? (
-        <div className="carte__visuel">
-          <Illustration />
+      {aUnVisuel(element) ? (
+        <div className={`carte__visuel ${carre ? "carte__visuel--carre" : ""}`}>
+          <VisuelElement element={element} cadrage={carre ? "1:1" : "16:9"} />
           {aDesBadges && <span className="carte__badges">{badges}</span>}
         </div>
       ) : (

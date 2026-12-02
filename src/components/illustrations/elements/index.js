@@ -7,6 +7,7 @@ import IllustrationP04 from "./IllustrationP04";
 import IllustrationP05 from "./IllustrationP05";
 import IllustrationP06 from "./IllustrationP06";
 import IllustrationP07 from "./IllustrationP07";
+import { IllustrationH01, IllustrationH02, IllustrationH03, IllustrationH04 } from "../IllustrationPassionsObjet";
 
 /*
  * Illustrations des éléments du catalogue, par référence.
@@ -24,4 +25,9 @@ export const ILLUSTRATIONS_ELEMENTS = {
   "P-07": IllustrationP07,
   "E-04": IllustrationE04,
   "E-05": IllustrationE05,
+  // Passions : un objet de l'illustration Passions, toujours en cadrage carré
+  "H-01": IllustrationH01,
+  "H-02": IllustrationH02,
+  "H-03": IllustrationH03,
+  "H-04": IllustrationH04,
 };
