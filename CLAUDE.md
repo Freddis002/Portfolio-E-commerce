@@ -121,7 +121,8 @@ grilles de cartes identiques sans hiérarchie, couleurs hors charte, images gén
 
 ## Sécurité et vie privée
 - Aucune clé ou secret dans le code client (les variables VITE_ sont publiques)
-- localStorage : uniquement les identifiants de la sélection et des fiches vues
+- localStorage : uniquement les identifiants de la sélection et des fiches vues (fiches, et lieux du Carnet
+  de route ouverts, ex. L-03 : ils apparaissent dans « Récemment consultés »)
 - Seul cookie posé par le site : « consentement » (choix du bandeau, 6 mois, exempté par la CNIL)
 - Matomo sans cookies ; Clarity chargé seulement après consentement (signal consentv2) ;
   identifiants dans src/data/mesure.json (vides = rien n'est chargé, pas de bandeau) ; événements via

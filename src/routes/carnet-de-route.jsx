@@ -13,6 +13,7 @@ import {
 } from "../data/catalogue";
 import { useEstMobile } from "../lib/fiche";
 import { useApresHydratation } from "../lib/hydratation";
+import { fichesVues } from "../lib/stockage";
 import { ldFilAriane, metaPage, urlAbsolue } from "../lib/seo";
 import CarteVoyages, { ZONES, zoneDuLieu } from "../components/CarteVoyages";
 import FicheLieu, { FicheLieuMobile } from "../components/FicheLieu";
@@ -91,6 +92,12 @@ export default function CarnetDeRoute() {
     if (depart?.categorie === "lieu") setZoneChoisie(zoneDuLieu(depart));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pret]);
+
+  // Lieu ouvert (clic sur un repère, la liste ou un lien partagé) : il rejoint
+  // « Récemment consultés », comme une fiche (référence seulement, ex. L-03)
+  useEffect(() => {
+    if (lieu) fichesVues.placerEnTete(lieu.ref);
+  }, [lieu?.ref]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // L'URL reflète le lieu choisi, pour pouvoir le partager
   const ouvrir = (l) =>
