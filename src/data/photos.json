@@ -2,5 +2,53 @@
   "/photos/profil/personnage-3d": {
     "largeur": 1136,
     "hauteur": 1408
+  },
+  "/photos/projets/mon-grossiste-auto/01-accueil": {
+    "largeur": 1440,
+    "hauteur": 900
+  },
+  "/photos/projets/mon-grossiste-auto/02-fiche-produit": {
+    "largeur": 1440,
+    "hauteur": 900
+  },
+  "/photos/projets/mon-grossiste-auto/03-categorie": {
+    "largeur": 1440,
+    "hauteur": 900
+  },
+  "/photos/projets/mon-grossiste-auto/08-fiche-produit-mobile": {
+    "largeur": 1170,
+    "hauteur": 1992
+  },
+  "/photos/projets/mon-grossiste-auto/fiche-1-description": {
+    "largeur": 1440,
+    "hauteur": 900
+  },
+  "/photos/projets/mon-grossiste-auto/fiche-1-haut": {
+    "largeur": 1440,
+    "hauteur": 900
+  },
+  "/photos/projets/mon-grossiste-auto/fiche-2-description": {
+    "largeur": 1440,
+    "hauteur": 900
+  },
+  "/photos/projets/mon-grossiste-auto/fiche-2-haut": {
+    "largeur": 1440,
+    "hauteur": 900
+  },
+  "/photos/projets/mon-grossiste-auto/fiche-3-description": {
+    "largeur": 1440,
+    "hauteur": 900
+  },
+  "/photos/projets/mon-grossiste-auto/fiche-3-haut": {
+    "largeur": 1440,
+    "hauteur": 900
+  },
+  "/photos/projets/mon-grossiste-auto/videos/01": {
+    "largeur": 595,
+    "hauteur": 1057
+  },
+  "/photos/projets/mon-grossiste-auto/videos/02": {
+    "largeur": 595,
+    "hauteur": 1057
   }
 }
